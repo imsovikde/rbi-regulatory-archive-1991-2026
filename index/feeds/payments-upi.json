@@ -68,6 +68,13 @@
       "category": "Master-Directions"
     },
     {
+      "id": "13762",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-27_Master-Direction_13762_Reserve%20Bank%20of%20India%20%28White%20Label%20ATM%20Operators%29%20Directions%2C%202026.pdf",
+      "title": "Reserve Bank of India (White Label ATM Operators) Directions, 2026",
+      "date_published": "Nov 27, 2026",
+      "category": "Master-Directions"
+    },
+    {
       "id": "13246",
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-01-01_Notification_13246_Returns%20%E2%80%93%20Department%20of%20Payment%20and%20Settlement%20Systems%20%E2%80%93%20Submission%20in%20CIMS.pdf",
       "title": "Returns – Department of Payment and Settlement Systems – Submission in CIMS",
@@ -170,6 +177,13 @@
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-06-22_Press-Release_62991_RBI%20imposes%20monetary%20penalty%20on%20Hutatma%20Sahakari%20Bank%20Ltd.%2C%20Walva%2C%20Maharashtra.pdf",
       "title": "RBI imposes monetary penalty on Hutatma Sahakari Bank Ltd., Walva, Maharashtra",
       "date_published": "Jun 22, 2026",
+      "category": "Press-Releases"
+    },
+    {
+      "id": "64069",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-11-30_Press-Release_64069_RBI%20publishes%20Payment%20System%20Report%2C%20June%202026.pdf",
+      "title": "RBI publishes Payment System Report, June 2026",
+      "date_published": "Nov 30, 2026",
       "category": "Press-Releases"
     },
     {
@@ -689,20 +703,6 @@
       "title": "Draft Master Direction on Treatment of Wilful Defaulters and Large Defaulters",
       "date_published": "Sep 21, 2023",
       "category": "Press-Releases"
-    },
-    {
-      "id": "RBI/2021-2022/187 CO.DPSS.OVRST.No.S1738/06-08-018/2021-2022",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Circulars/2022/2022-03-25_Circular_RBI-2021-2022-187%20CO.DPSS.OVRST.No.S1738-06-08-018-2021-2022_Framework%20for%20Geo-tagging%20of%20Payment%20System%20Touch%20Points.pdf",
-      "title": "Framework for Geo-tagging of Payment System Touch Points",
-      "date_published": "25.3.2022",
-      "category": "Circulars"
-    },
-    {
-      "id": "RBI/2021-2022/190 DCM (Plg.) No.S 1117/10.25.007/2021-22",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Circulars/2022/2022-03-31_Circular_RBI-2021-2022-190%20DCM%20%28Plg.%29%20No.S%201117-10.25.007-2021-22_Cassette%20-%20Swaps%20in%20ATMs.pdf",
-      "title": "Cassette - Swaps in ATMs",
-      "date_published": "31.3.2022",
-      "category": "Circulars"
     }
   ]
 }

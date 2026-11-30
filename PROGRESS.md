@@ -1185,3 +1185,4 @@ real-time percentage in its commit message. See README.md for the live dashboard
 - 2026-11-22T12:12:46Z batch #1178: chore(convert): [100.0000%] 88288/88288 PDFs -> MD | Press-Releases/2026 Batch #1178 | 52 anydoc + 0 OCR verified
 - 2026-11-23T11:04:53Z batch #1179: chore(convert): [100.0000%] 88297/88297 PDFs -> MD | Press-Releases/2026 Batch #1179 | 9 anydoc + 0 OCR verified
 - 2026-11-26T11:26:48Z batch #1180: chore(convert): [100.0000%] 88326/88326 PDFs -> MD | Press-Releases/2026 Batch #1180 | 29 anydoc + 0 OCR verified
+- 2026-11-30T12:04:54Z batch #1181: chore(convert): [100.0000%] 88368/88368 PDFs -> MD | Press-Releases/2026 Batch #1181 | 42 anydoc + 0 OCR verified

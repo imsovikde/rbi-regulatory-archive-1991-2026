@@ -677,31 +677,31 @@
       "category": "Master-Directions"
     },
     {
-      "id": "12765",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2025/2025-01-07_Master-Direction_12765_Master%20Direction%20-%20Reserve%20Bank%20of%20India%20%28Non-resident%20Investment%20in%20Debt%20Instruments%29%20Directions%2C%202025%20%28%20Updated%20as%20on%20June%2005%2C%202026%20%29.pdf",
-      "title": "Master Direction - Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2025 ( Updated as on June 05, 2026 )",
-      "date_published": "Jan 07, 2025",
+      "id": "13760",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-27_Master-Direction_13760_Reserve%20Bank%20of%20India%20%28Digital%20Payments%20%E2%80%93%20Card-based%20transaction%29%20Directions%2C%202026.pdf",
+      "title": "Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026",
+      "date_published": "Nov 27, 2026",
       "category": "Master-Directions"
     },
     {
-      "id": "13376",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2025/2025-02-07_Master-Direction_13376_Master%20Direction%20-%20Reserve%20Bank%20of%20India%20%28Access%20Criteria%20for%20NDS-OM%29%20Directions%2C%202025%20%28%20Updated%20as%20on%20April%2027%2C%202026%20%29.pdf",
-      "title": "Master Direction - Reserve Bank of India (Access Criteria for NDS-OM) Directions, 2025 ( Updated as on April 27, 2026 )",
-      "date_published": "Feb 07, 2025",
+      "id": "13761",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-27_Master-Direction_13761_Reserve%20Bank%20of%20India%20%28Cash%20Withdrawal%20Transactions%20through%20Automated%20Teller%20Machines%20and%20Point%20of%20Sale%20Terminals%29%20Directions%2C%202026.pdf",
+      "title": "Reserve Bank of India (Cash Withdrawal Transactions through Automated Teller Machines and Point of Sale Terminals) Directions, 2026",
+      "date_published": "Nov 27, 2026",
       "category": "Master-Directions"
     },
     {
-      "id": "12784",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2025/2025-02-21_Master-Direction_12784_Reserve%20Bank%20of%20India%20%28Forward%20Contracts%20in%20Government%20Securities%29%20Directions%2C%202025%20%28%20Updated%20as%20on%20September%2022%2C%202026%20%29.pdf",
-      "title": "Reserve Bank of India (Forward Contracts in Government Securities) Directions, 2025 ( Updated as on September 22, 2026 )",
-      "date_published": "Feb 21, 2025",
+      "id": "13762",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-27_Master-Direction_13762_Reserve%20Bank%20of%20India%20%28White%20Label%20ATM%20Operators%29%20Directions%2C%202026.pdf",
+      "title": "Reserve Bank of India (White Label ATM Operators) Directions, 2026",
+      "date_published": "Nov 27, 2026",
       "category": "Master-Directions"
     },
     {
-      "id": "12799",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2025/2025-03-24_Master-Direction_12799_Master%20Directions%20-%20Reserve%20Bank%20of%20India%20%28Priority%20Sector%20Lending%20%E2%80%93%20Targets%20and%20Classification%29%20Directions%2C%202025%20%28%20Updated%20as%20on%20September%2011%2C%202026%20%29.pdf",
-      "title": "Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025 ( Updated as on September 11, 2026 )",
-      "date_published": "Mar 24, 2025",
+      "id": "13769",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-30_Master-Direction_13769_Reserve%20Bank%20of%20India%20%28Call%2C%20Notice%20and%20Term%20Money%20Markets%29%20Directions%2C%202026.pdf",
+      "title": "Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026",
+      "date_published": "Nov 30, 2026",
       "category": "Master-Directions"
     }
   ]

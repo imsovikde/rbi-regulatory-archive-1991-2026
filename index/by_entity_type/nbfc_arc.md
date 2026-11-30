@@ -1,6 +1,6 @@
 # Regulated Entity Index: Non-Banking Financial Companies (NBFCs) and Asset Reconstruction Companies (ARCs)
 
-This index lists regulatory documents controlling Non-Banking Financial Companies (NBFCs) and Asset Reconstruction Companies (ARCs) (4,395 documents).
+This index lists regulatory documents controlling Non-Banking Financial Companies (NBFCs) and Asset Reconstruction Companies (ARCs) (4,396 documents).
 
 | Year | Category | Headline | Document ID | Markdown |
 | ---: | --- | --- | --- | --- |
@@ -235,6 +235,7 @@ This index lists regulatory documents controlling Non-Banking Financial Companie
 | 2026 | Press-Releases | Sectoral Deployment of Credit by NBFC - July 2026 | 63536 | [Markdown](../../data/Press-Releases/2026/2026-09-07_Press-Release_63536_Sectoral%20Deployment%20of%20Credit%20by%20NBFC%20%E2%80%93%20July%202026.md) |
 | 2026 | Press-Releases | Sectoral Deployment of Credit by NBFC - June 2026 | 63316 | [Markdown](../../data/Press-Releases/2026/2026-08-07_Press-Release_63316_Sectoral%20Deployment%20of%20Credit%20by%20NBFC%20%E2%80%93%20June%202026.md) |
 | 2026 | Press-Releases | Sectoral Deployment of Credit by NBFC - May 2026 | 63099 | [Markdown](../../data/Press-Releases/2026/2026-07-07_Press-Release_63099_Sectoral%20Deployment%20of%20Credit%20by%20NBFC%20%E2%80%93%20May%202026.md) |
+| 2026 | Press-Releases | Sectoral Deployment of Credit by NBFC - October 2026 | 64073 | [Markdown](../../data/Press-Releases/2026/2026-11-30_Press-Release_64073_Sectoral%20Deployment%20of%20Credit%20by%20NBFC%20%E2%80%93%20October%202026.md) |
 | 2026 | Press-Releases | Sectoral Deployment of Credit by NBFC - September 2026 | 63940 | [Markdown](../../data/Press-Releases/2026/2026-11-06_Press-Release_63940_Sectoral%20Deployment%20of%20Credit%20by%20NBFC%20%E2%80%93%20September%202026.md) |
 | 2026 | Press-Releases | Sources of Variation in India’s Foreign Exchange Reserves during April-March 2025-26 | 62891 | [Markdown](../../data/Press-Releases/2026/2026-06-08_Press-Release_62891_Sources%20of%20Variation%20in%20India%E2%80%99s%20Foreign%20Exchange%20Reserves%20during%20April-March%202025-26.md) |
 | 2026 | Press-Releases | Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during October 2026 - March 2027 | 63416 | [Markdown](../../data/Press-Releases/2026/2026-08-21_Press-Release_63416_Sovereign%20Gold%20Bond%20%28SGB%29%20Scheme%20Calendar%20for%20premature%20redemption%20during%20October%202026%20%E2%80%93%20March%202027.md) |
@@ -503,4 +504,3 @@ This index lists regulatory documents controlling Non-Banking Financial Companie
 | 2025 | Press-Releases | Reserve Money for the week ended March 21, 2025 | 60063 | [Markdown](../../data/Press-Releases/2025/2025-03-26_Press-Release_60063_Reserve%20Money%20for%20the%20week%20ended%20March%2021%2C%202025.md) |
 | 2025 | Press-Releases | Reserve Money for the week ended March 28, 2025 | 60131 | [Markdown](../../data/Press-Releases/2025/2025-04-02_Press-Release_60131_Reserve%20Money%20for%20the%20week%20ended%20March%2028%2C%202025.md) |
 | 2025 | Press-Releases | Restoration of Certificate of Registration of one NBFC by RBI | 60187 | [Markdown](../../data/Press-Releases/2025/2025-04-09_Press-Release_60187_Restoration%20of%20Certificate%20of%20Registration%20of%20one%20NBFC%20by%20RBI.md) |
-| 2025 | Press-Releases | Restoration of Certificate of Registration of one NBFC by RBI | 60863 | [Markdown](../../data/Press-Releases/2025/2025-07-21_Press-Release_60863_Restoration%20of%20Certificate%20of%20Registration%20of%20one%20NBFC%20by%20RBI.md) |
