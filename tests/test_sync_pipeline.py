@@ -152,7 +152,7 @@ class TestSyncPipeline(unittest.TestCase):
             old = os.environ.get("GNUPGHOME")
             os.environ["GNUPGHOME"] = empty_gnupg
             try:
-                passed, total, failures = audit_parity.check_c()
+                passed, total, failures = audit_parity.check_c(pr_mode=False)
             finally:
                 if old is None:
                     os.environ.pop("GNUPGHOME", None)
@@ -161,6 +161,40 @@ class TestSyncPipeline(unittest.TestCase):
         self.assertEqual(passed, 1, failures)
         self.assertEqual(total, 1)
         self.assertEqual(failures, [])
+
+    def test_gate_c_allows_pull_request_preview_mode(self):
+        with mock.patch.dict(os.environ, {"GITHUB_EVENT_NAME": "pull_request"}):
+            passed, total, failures = audit_parity.check_c()
+        self.assertEqual((passed, total, failures), (1, 1, []))
+
+    def test_gate_c_parses_multiword_author_with_unit_separator(self):
+        name_email, sig = audit_parity._parse_git_author_sig(
+            "Dependabot Bot User\x1fbot@example.com\x1fG\n"
+        )
+        self.assertEqual(name_email, "Dependabot Bot User bot@example.com")
+        self.assertEqual(sig, "G")
+
+    def test_download_new_pdf_sanitizes_traversal_basename(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch("src.rbi_pipeline.hf_enumerator.download_pdf", return_value=b"%PDF-1.7\nbody"):
+                info = rbi_crawler.download_new_pdf(
+                    "https://rbidocs.rbi.org.in/rdocs/%2e%2e%2f%2e%2e%2fetc%2fpasswd.pdf",
+                    tmp,
+                )
+            self.assertEqual(os.path.dirname(info["local_path"]), tmp)
+            self.assertEqual(os.path.basename(info["local_path"]), "passwd.pdf")
+            self.assertTrue(os.path.exists(info["local_path"]))
+
+    def test_dynamic_meta_description_and_twenty_topics(self):
+        from src.rbi_pipeline import dynamic_meta
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        metrics = dynamic_meta.get_archive_metrics(repo_root)
+        payload = dynamic_meta.build_repo_metadata_payload(metrics)
+        self.assertGreaterEqual(len(payload["description"]), 120)
+        self.assertLessEqual(len(payload["description"]), 160)
+        self.assertEqual(payload["homepage"], "https://rbi-archive.pages.dev/")
+        self.assertEqual(len(payload["topics"]), 20)
+        self.assertEqual(len(set(payload["topics"])), 20)
 
     def test_generate_sync_commit_message_includes_all_endpoints_and_telemetry(self):
         with tempfile.TemporaryDirectory() as tmp:

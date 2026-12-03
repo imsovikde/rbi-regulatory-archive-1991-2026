@@ -868,7 +868,10 @@ def download_new_pdf(pdf_url, dest_dir, timeout=180, retries=4):
     if len(data) == 0:
         raise CrawlError(f"downloaded 0 bytes for {pdf_url}")
     os.makedirs(dest_dir, exist_ok=True)
-    basename = unquote(urlparse(pdf_url).path.rsplit("/", 1)[-1]) or "file.pdf"
+    raw_name = unquote(urlparse(pdf_url).path.rsplit("/", 1)[-1])
+    basename = os.path.basename(raw_name.replace("\\", "/")).strip()
+    if not basename or basename in (".", "..") or "/" in basename or "\\" in basename:
+        basename = "file.pdf"
     local_path = os.path.join(dest_dir, basename)
     with open(local_path, "wb") as handle:
         handle.write(data)

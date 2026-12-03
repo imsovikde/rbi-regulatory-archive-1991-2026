@@ -119,7 +119,7 @@ def get_archive_metrics(repo_root: str) -> dict:
 
 
 def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
-    """Generate Schema.org Dataset and Legislation JSON-LD manifest."""
+    """Generate Schema.org Dataset JSON-LD manifest."""
     metrics = metrics or get_archive_metrics(repo_root)
     seo_dir = os.path.join(repo_root, "seo")
     os.makedirs(seo_dir, exist_ok=True)
@@ -127,18 +127,30 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
 
     dataset_jsonld = {
         "@context": "https://schema.org",
-        "@type": ["Dataset", "Legislation"],
+        "@type": "Dataset",
         "name": f"Reserve Bank of India (RBI) Regulatory Archive 1991-{metrics['year_max']}",
         "alternateName": "RBI Regulatory Markdown Archive",
         "description": (
-            f"Agent-first Markdown index for the Reserve Bank of India Regulatory Archive (1991-{metrics['year_max']}). "
-            f"{metrics['total_done']:,}/{metrics['total_pdfs']:,} regulatory PDFs converted to GitHub-Flavored Markdown "
-            f"with SHA-256 verification, statutory graph routing, and llms.txt."
+            f"Agent-first Markdown archive of {metrics['total_done']:,} inventoried RBI regulatory PDFs "
+            f"({metrics['year_min']}-{metrics['year_max']} within the 1991-{metrics['year_max']} timeline) "
+            f"with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API."
         ),
         "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
-        "sameAs": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
-        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sameAs": [
+            "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
+            "https://rbi-archive.pages.dev/",
+        ],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isAccessibleForFree": True,
+        "keywords": [
+            "Reserve Bank of India",
+            "RBI circulars",
+            "Master Directions",
+            "Indian banking law",
+            "llms.txt",
+            "Model Context Protocol",
+            "RAG dataset",
+        ],
         "creator": {
             "@type": "Person",
             "name": "Souvik Dey",
@@ -151,8 +163,7 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
             "url": "https://github.com/imsovikde",
         },
         "temporalCoverage": f"{metrics['year_min']}-01-01/{metrics['year_max']}-12-31",
-        "spatialCoverage": "India",
-        "jurisdiction": "Reserve Bank of India",
+        "spatialCoverage": {"@type": "Place", "name": "India"},
         "inLanguage": ["en", "hi"],
         "variableMeasured": [
             {
@@ -179,19 +190,28 @@ def build_schema_org_jsonld(repo_root: str, metrics: dict | None = None) -> str:
         "distribution": [
             {
                 "@type": "DataDownload",
+                "name": "Master Repository Index (Markdown)",
                 "encodingFormat": "text/markdown",
-                "contentUrl": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
+                "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/INDEX.md",
             },
             {
                 "@type": "DataDownload",
-                "encodingFormat": "application/pdf",
-                "contentUrl": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
+                "name": "Full Directory Map for LLMs (llms-full.txt)",
+                "encodingFormat": "text/plain",
+                "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/llms-full.txt",
+            },
+            {
+                "@type": "DataDownload",
+                "name": "SHA-256 Conversion Ledger (CSV)",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/manifest/sha256_conversion_ledger.csv",
             },
         ],
     }
 
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(dataset_jsonld, f, indent=2)
+        f.write("\n")
 
     return out_path
 
@@ -219,7 +239,10 @@ def build_sitemap_index(repo_root: str, metrics: dict | None = None) -> str:
     for cat in HF_FOLDERS:
         urls.append(f"{base_url}/index/by_category/{cat}.md")
 
-    for y in sorted(metrics.get("by_year", {}).keys()):
+    years = sorted(metrics.get("by_year", {}).keys())
+    if os.path.exists(os.path.join(repo_root, "index", "by_year", "1991.md")) and 1991 not in years:
+        years = [1991] + years
+    for y in years:
         urls.append(f"{base_url}/index/by_year/{y}.md")
 
     lines = [
@@ -234,30 +257,42 @@ def build_sitemap_index(repo_root: str, metrics: dict | None = None) -> str:
         lines.append("  </url>")
     lines.append("</urlset>")
 
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
 
     return out_path
 
 
-def sync_github_repo_metadata(repo_root: str, metrics: dict | None = None) -> bool:
-    """Update GitHub repository description and topics using gh repo edit."""
-    metrics = metrics or get_archive_metrics(repo_root)
+def build_repo_metadata_payload(metrics: dict) -> dict:
+    """Return canonical GitHub repository description, homepage, and 20 topics."""
     desc = (
-        f"Agent-first Markdown index for the RBI Regulatory Archive (1991-{metrics['year_max']}). "
-        f"{metrics['total_done']:,}/{metrics['total_pdfs']:,} RBI PDFs "
-        f"(Master Directions, Notifications, Master Circulars, Drafts, Circulars, Press Releases) "
-        f"mirrored from Hugging Face with SHA-256 verification and llms.txt."
+        f"Agent-first Markdown archive of {metrics['total_done']:,}+ RBI regulatory PDFs "
+        f"(1991-{metrics['year_max']}) with SHA-256 verification, statutory graph indexes, "
+        f"llms.txt, and MCP API."
     )
     topics = [
         "rbi", "reserve-bank-of-india", "indian-law", "banking-regulation",
-        "markdown-archive", "llms-txt", "legal-tech", "mcp", "rag-dataset",
+        "legal-tech", "regtech", "financial-regulation", "fema", "kyc", "nbfc",
+        "markdown-archive", "llms-txt", "mcp", "model-context-protocol",
+        "rag-dataset", "ai-agents", "python", "ocr", "pdf-to-markdown", "open-data",
     ]
+    return {
+        "description": desc,
+        "homepage": "https://rbi-archive.pages.dev/",
+        "topics": topics,
+    }
+
+
+def sync_github_repo_metadata(repo_root: str, metrics: dict | None = None) -> bool:
+    """Update GitHub repository description, homepage, and topics using gh repo edit."""
+    metrics = metrics or get_archive_metrics(repo_root)
+    payload = build_repo_metadata_payload(metrics)
     cmd = [
         "gh", "repo", "edit", "imsovikde/rbi-regulatory-archive-1991-2026",
-        "--description", desc,
+        "--description", payload["description"],
+        "--homepage", payload["homepage"],
     ]
-    for t in topics:
+    for t in payload["topics"]:
         cmd.extend(["--add-topic", t])
 
     try:

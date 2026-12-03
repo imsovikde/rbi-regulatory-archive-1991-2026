@@ -5,21 +5,27 @@ on:
     - cron: "0 0 1 1,4,7,10 *"
   workflow_dispatch:
 
+concurrency:
+  group: rbi-quarterly-release
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GH_PAT }}
+          ref: main
           fetch-depth: 0
 
       - name: Configure Verified Signing
-        uses: crazy-max/ghaction-import-gpg@v6
+        uses: crazy-max/ghaction-import-gpg@v7
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
@@ -32,10 +38,17 @@ jobs:
       - name: Compute Tag Name
         id: tag
         run: |
-          VERSION="v$(date -u +%Y.%m).0"
-          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          VER="$(date -u +%Y.%m).0"
+          echo "plain_version=${VER}" >> "${GITHUB_OUTPUT}"
+          echo "version=v${VER}" >> "${GITHUB_OUTPUT}"
 
-      - name: Create Signed Release Tag
+      - name: Create Signed Release Tag If Absent
+        env:
+          TAG: ${{ steps.tag.outputs.version }}
         run: |
-          git tag -s -m "RBI Regulatory Archive Quarterly Release ${{ steps.tag.outputs.version }}" "${{ steps.tag.outputs.version }}"
-          git push origin "${{ steps.tag.outputs.version }}"
+          if git rev-parse "refs/tags/${TAG}" >/dev/null 2>&1; then
+            echo "Tag ${TAG} already exists; skipping duplicate tag creation."
+            exit 0
+          fi
+          git tag -s -m "RBI Regulatory Archive Quarterly Release ${TAG}" "${TAG}"
+          git push origin "refs/tags/${TAG}"

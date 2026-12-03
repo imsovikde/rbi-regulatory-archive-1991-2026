@@ -89,6 +89,8 @@ def compile_sqlite(repo_root: str, out_path: str = "rbi_doc_mcp_fts5.sqlite") ->
     # 2. Ingest records
     records_inserted = 0
     batch = []
+    md_to_doc_id = {}
+    circ_to_doc_id = {}
 
     for cf in catalog_files:
         with open(cf, "r", encoding="utf-8") as f:
@@ -108,7 +110,7 @@ def compile_sqlite(repo_root: str, out_path: str = "rbi_doc_mcp_fts5.sqlite") ->
                 title = d.get("headline") or ""
                 cat = d.get("category") or d.get("folder") or ""
                 pub_date = d.get("listing_date") or ""
-                year = int(d.get("year", 2000))
+                year = int(d.get("year") or 2000)
                 md_path = d.get("md_path") or f"data/{d.get('file_path', '')[:-4]}.md"
                 hf_url = d.get("hf_url") or ""
                 rbi_url = d.get("pdf_url") or ""
@@ -119,6 +121,10 @@ def compile_sqlite(repo_root: str, out_path: str = "rbi_doc_mcp_fts5.sqlite") ->
                 reg_ent = cat
                 statute = "Banking Regulation Act / RBI Act"
                 aeo_sum = f"Reserve Bank of India regulatory document issued in {year}. Category: {cat}."
+
+                md_to_doc_id[md_path] = doc_id
+                if circ_no and circ_no not in circ_to_doc_id:
+                    circ_to_doc_id[circ_no] = doc_id
 
                 batch.append((
                     doc_id, rbi_id, circ_no, title, cat, pub_date, year,
@@ -137,18 +143,26 @@ def compile_sqlite(repo_root: str, out_path: str = "rbi_doc_mcp_fts5.sqlite") ->
         cur.executemany("INSERT INTO documents_fts (rowid, circular_no, title, statutes, regulated_entities, aeo_summary) VALUES (?,?,?,?,?,?)",
                         [(r[0], r[2], r[3], r[15], r[14], r[16]) for r in batch])
 
-    # 3. Ingest edges from citation_graph.jsonl
+    # 3. Ingest edges from citation_and_consequence_graph.jsonl
     edges_inserted = 0
-    graph_path = os.path.join(repo_root, "index", "citation_graph.jsonl")
-    if os.path.exists(graph_path):
+    graph_candidates = [
+        os.path.join(repo_root, "index", "agent_router", "citation_and_consequence_graph.jsonl"),
+        os.path.join(repo_root, "index", "citation_graph.jsonl"),
+    ]
+    graph_path = next((p for p in graph_candidates if os.path.exists(p)), None)
+    if graph_path:
         edge_batch = []
         with open(graph_path, "r", encoding="utf-8") as f:
             for line in f:
                 if line.strip():
                     e = json.loads(line)
+                    src_id = md_to_doc_id.get(e.get("source_file", ""), 0)
+                    tgt_id = circ_to_doc_id.get(e.get("target_ref", ""), 0)
+                    edge_type = e.get("relationship") or e.get("edge_type", "CITES")
+                    eff_date = str(e.get("year") or e.get("source_year") or "")
                     edges_inserted += 1
                     edge_batch.append((
-                        1, 2, e.get("edge_type", "CITES"), float(e.get("weight", 0.5)), str(e.get("source_year", ""))
+                        src_id, tgt_id, edge_type, float(e.get("weight", 0.5)), eff_date
                     ))
         if edge_batch:
             cur.executemany("INSERT INTO statutory_edges VALUES (?,?,?,?,?)", edge_batch)

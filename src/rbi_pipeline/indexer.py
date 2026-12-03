@@ -164,7 +164,7 @@ def update_readme_progress(repo_root: str, total: int, done: int, by_folder: Cou
         if PROGRESS_START in text and PROGRESS_END in text:
             before, rest = text.split(PROGRESS_START, 1)
             _middle, after = rest.split(PROGRESS_END, 1)
-            text = before + section + after.lstrip("\n")
+            text = before + section + "\n" + after.lstrip("\n")
             if not text.endswith("\n"):
                 text += "\n"
         else:
@@ -217,6 +217,11 @@ def update_readme_progress(repo_root: str, total: int, done: int, by_folder: Cou
         text,
     )
     text = re.sub(
+        r"[\d,]+(\s+Untouched\s+PDFs)",
+        rf"{total:,}\1",
+        text,
+    )
+    text = re.sub(
         r"(complete\s+)[\d,]+(-document\s+Reserve\s+Bank)",
         rf"\g<1>{total:,}\2",
         text,
@@ -227,8 +232,13 @@ def update_readme_progress(repo_root: str, total: int, done: int, by_folder: Cou
         text,
     )
     text = re.sub(
-        r"(across\s+all\s+)[\d,]+(\s+RBI\s+documents)",
+        r"(across\s+all\s+)[\d,]+(\s+(?:RBI\s+)?documents)",
         rf"\g<1>{total:,}\2",
+        text,
+    )
+    text = re.sub(
+        r"(holds\s+)[\d,]+(\s+Markdown\s+documents)",
+        rf"\g<1>{done:,}\2",
         text,
     )
 
@@ -251,56 +261,50 @@ def append_progress_log(repo_root: str, line: str) -> str:
 
 
 def _build_llms_txt(repo_root: str, total: int, done: int, by_folder: Counter, by_folder_done: Counter) -> None:
-    summary, pct = _summary_block(total, done, by_folder, by_folder_done)
+    _summary, pct = _summary_block(total, done, by_folder, by_folder_done)
     lines = [
-        "# RBI Regulatory Archive 1991-2026 - llms.txt",
+        "# RBI Regulatory Archive 1991-2026",
         "",
-        "Agent entry point. Every RBI regulatory PDF, 1991-2026, converted "
-        "to GitHub-Flavored Markdown. PDFs are the source of truth and live "
-        "on Hugging Face; this repository holds the Markdown and indexes.",
+        f"> Agent-first GitHub-Flavored Markdown archive and SHA-256-verified statutory index of {done:,} of {total:,} Reserve Bank of India (RBI) regulatory PDFs (1991-2026, {pct:.4f}% converted).",
         "",
-        f"Total PDFs: {total}. Converted: {done} ({pct:.4f}%).",
-        f"Dataset: {HF_DATASET_URL}",
+        "Each PDF from the upstream Hugging Face dataset maps 1:1 to `data/<Category>/<Year>/<exact-stem>.md` with SHA-256 checksums in YAML frontmatter. For hosted and local query tooling, connect to `https://rbi-archive.pages.dev/mcp` or run `npx rbi-doc-mcp --local`.",
         "",
-        "## Agent Navigation & Triage (Fast <= 3 Tool Calls)",
+        "## Agent Navigation and Triage",
         "",
-        "- Triage Guide & Statutory Hierarchy: index/agent_router/TRIAGE_GUIDE.md",
-        "- Statutory Answer Engine & Direct Citations: index/agent_router/AEO_REGULATORY_FAQ.md",
-        "- Controlling Master Directions by Regulated Entity: index/agent_router/active_master_directions_by_entity.md and .json",
-        "- Circular Reference Map (e.g. RBI/2025-26/123 -> .md path): index/agent_router/circular_ref_to_path.json",
-        "- Causal Citation & Consequence Graph: index/agent_router/citation_and_consequence_graph.jsonl",
-        "- Schema.org Dataset JSON-LD: seo/schema_org_dataset.jsonld",
+        "- [AI Agent Triage Guide](index/agent_router/TRIAGE_GUIDE.md): Statutory hierarchy across 5 regulatory tiers and lookup protocol in 3 or fewer tool calls.",
+        "- [AEO Statutory Regulatory FAQ](index/agent_router/AEO_REGULATORY_FAQ.md): Standalone question-and-answer guidance on Master Directions, KYC, NBFCs, CICRA, UCBs, and FEMA.",
+        "- [Active Master Directions by Entity (Markdown)](index/agent_router/active_master_directions_by_entity.md): Tier 1 controlling law grouped by Commercial Banks, NBFCs, UCBs, Payment Systems, and FEMA.",
+        "- [Active Master Directions by Entity (JSON)](index/agent_router/active_master_directions_by_entity.json): Machine-readable Master Direction index grouped by entity class.",
+        "- [Circular Reference Map](index/agent_router/circular_ref_to_path.json): Direct mapping from RBI circular reference numbers (`RBI/YYYY-YY/NNN`) to Markdown file paths.",
+        "- [Causal Citation and Consequence Graph](index/agent_router/citation_and_consequence_graph.jsonl): Directed `AMENDS`, `REPEALS`, `CITES`, and `PENALIZES_UNDER` records.",
         "",
-        "## Indexes",
+        "## Indexes and Machine Catalogs",
         "",
-        "- Master index: INDEX.md",
-        "- URL lookup shards (256 compact shards, sha256(url)[:2]): index/url_shards/<00..ff>.json",
-        "- URL lookup master: index/url_to_path_map.json",
-        "- Full catalog (one JSON object per document, one shard per year): manifest/catalog/<YYYY>.jsonl",
+        "- [Master Table of Contents](INDEX.md): Category and per-year conversion counts with index links.",
+        "- [Sample URL Lookup Shard (`00.json`)](index/url_shards/00.json): First of 256 shards (`00.json` to `ff.json`) keyed by `sha256(url.lower())[:2]` for O(1) lookup.",
+        "- [URL Lookup Master Map](index/url_to_path_map.json): Combined map from RBI direct URLs and Hugging Face URLs to `data/` Markdown paths.",
+        "- [SHA-256 Conversion Ledger](manifest/sha256_conversion_ledger.csv): Master verification ledger mapping every source PDF hash to its Markdown hash.",
+        "- [Sample Yearly Catalog (`2026.jsonl`)](manifest/catalog/2026.jsonl): Yearly JSONL metadata shards (`manifest/catalog/<YYYY>.jsonl`, `1992` through `2026`).",
+        "- [Schema.org Dataset JSON-LD](seo/schema_org_dataset.jsonld): Structured Dataset metadata for search and answer engines.",
         "",
-        "## Categories",
+        "## Regulatory Categories",
         "",
     ]
     for folder in HF_FOLDERS:
         lines.append(
-            f"- {folder}: {by_folder_done.get(folder, 0)}/"
-            f"{by_folder.get(folder, 0)} converted, "
-            f"index/by_category/{folder}.md"
+            f"- [{folder}](index/by_category/{folder}.md): "
+            f"{by_folder_done.get(folder, 0)}/{by_folder.get(folder, 0)} converted to Markdown."
         )
     lines += [
         "",
-        "## Years",
+        "## Optional",
         "",
-        "Per-year indexes: index/by_year/<YYYY>.md and "
-        "index/by_year/<YYYY>.json for 1991 through 2026.",
-        "",
-        "## How to find a document",
-        "",
-        "1. For prevailing law by institution type, consult index/agent_router/active_master_directions_by_entity.md.",
-        "2. For a circular number (e.g. RBI/2024-25/123), consult index/agent_router/circular_ref_to_path.json.",
-        "3. For an RBI or HF URL, compute sha256(url.lower())[:2] and check index/url_shards/<hex>.json.",
-        "4. For category and year, open index/by_year/<YYYY>.md or data/<Folder>/<Year>/INDEX.md.",
-        "5. Converted Markdown lives under data/<Folder>/<Year>/ with the exact PDF stem and a .md extension.",
+        "- [Full Directory Map](llms-full.txt): Complete list of agent routers, category indexes, per-category `llms-*.txt` maps, and yearly indexes (1991-2026).",
+        "- [MCP Connection and Tool Guide](mcp-guide.md): Setup instructions for Claude, Cursor, VS Code, Windsurf, `https://rbi-archive.pages.dev/mcp`, and `npx rbi-doc-mcp --local`.",
+        "- [Architecture Specification](ARCHITECTURE.md): 5-stage PDF-to-Markdown conversion pipeline, self-chaining workflow design, and failure recovery.",
+        "- [Mathematical Kernel Architecture](docs/MATHEMATICAL_KERNEL_ARCHITECTURE.md): Formal specification of MPHF, Elias-Fano, Neumann DAG, Gear CDC, and BM25F kernels.",
+        "- [Citation Metadata](CITATION.cff): Standard CFF 1.2.0 bibliographic record for software and dataset citation.",
+        f"- [Upstream Hugging Face PDF Dataset]({HF_DATASET_URL}): Byte-identical source PDFs mirrored from Reserve Bank of India publications.",
         "",
     ]
     _write(os.path.join(repo_root, "llms.txt"), "\n".join(lines))
@@ -308,40 +312,69 @@ def _build_llms_txt(repo_root: str, total: int, done: int, by_folder: Counter, b
 
 def _build_llms_full_txt(repo_root: str, by_year: Counter, by_year_done: Counter) -> None:
     lines = [
-        "# RBI Regulatory Archive 1991-2026 - llms-full.txt",
+        "# RBI Regulatory Archive 1991-2026 (Full Directory)",
         "",
-        "Exhaustive agent directory. Every category index and every yearly "
-        "index, with conversion counts.",
+        "> Complete LLM navigation map listing every agent router, category index, per-category llms file, and yearly index from 1991 through 2026.",
         "",
-        "## Agent Navigation & Triage",
+        "## Agent Navigation and Triage",
         "",
-        "- Triage Guide: index/agent_router/TRIAGE_GUIDE.md",
-        "- Statutory FAQ: index/agent_router/AEO_REGULATORY_FAQ.md",
-        "- Master Directions by Entity: index/agent_router/active_master_directions_by_entity.md",
-        "- Circular Reference Map: index/agent_router/circular_ref_to_path.json",
-        "- Citation & Consequence Graph: index/agent_router/citation_and_consequence_graph.jsonl",
-        "- Schema.org Dataset: seo/schema_org_dataset.jsonld",
-        "- URL Lookup Shards: index/url_shards/<00..ff>.json",
-        "- Yearly Sharded Catalog: manifest/catalog/<YYYY>.jsonl",
+        "- [AI Agent Triage Guide](index/agent_router/TRIAGE_GUIDE.md): 5-tier statutory hierarchy and 3-call retrieval protocol.",
+        "- [AEO Statutory Regulatory FAQ](index/agent_router/AEO_REGULATORY_FAQ.md): Standalone regulatory Q&A with controlling Master Direction citations.",
+        "- [Active Master Directions by Entity](index/agent_router/active_master_directions_by_entity.md): Controlling law organized by regulated entity.",
+        "- [Circular Reference Map](index/agent_router/circular_ref_to_path.json): Official circular numbers mapped to Markdown paths.",
+        "- [Causal Citation and Consequence Graph](index/agent_router/citation_and_consequence_graph.jsonl): Supersession, amendment, and penalty edges.",
+        "- [Schema.org Dataset JSON-LD](seo/schema_org_dataset.jsonld): Dataset structured metadata.",
+        "- [URL Lookup Master Map](index/url_to_path_map.json): Full direct-URL to Markdown path lookup table.",
+        "- [Sample URL Lookup Shard (`00.json`)](index/url_shards/00.json): Example prefix shard from the 256-shard `index/url_shards/<00..ff>.json` directory.",
+        "- [SHA-256 Conversion Ledger](manifest/sha256_conversion_ledger.csv): Master PDF and Markdown SHA-256 checksum ledger.",
+        "- [Latest Yearly Catalog (`2026.jsonl`)](manifest/catalog/2026.jsonl): Example shard from `manifest/catalog/<YYYY>.jsonl` (`1992` through `2026`).",
         "",
-        "## Category indexes",
+        "## Category Indexes",
         "",
     ]
     for folder in HF_FOLDERS:
-        lines.append(f"- index/by_category/{folder}.md")
-    lines += ["", "## Yearly indexes", ""]
+        cat_llms = f"llms-{folder.lower().replace('-', '_')}.txt"
+        lines.append(
+            f"- [{folder}](index/by_category/{folder}.md): All converted Markdown documents in `{folder}` "
+            f"(category feed: [`{cat_llms}`]({cat_llms}))."
+        )
+    lines += ["", "## Yearly Indexes", ""]
+    if os.path.exists(os.path.join(repo_root, "index", "by_year", "1991.md")) and 1991 not in by_year:
+        lines.append("- [1991](index/by_year/1991.md): 0/0 inventoried PDFs (stub year index; JSON shards begin in 1992).")
     for year in sorted(by_year):
         lines.append(
-            f"- {year}: {by_year_done.get(year, 0)}/{by_year[year]} "
-            f"converted, index/by_year/{year}.md, index/by_year/{year}.json"
+            f"- [{year}](index/by_year/{year}.md): {by_year_done.get(year, 0)}/{by_year[year]} converted; JSON shard at `index/by_year/{year}.json`."
         )
-    lines.append("")
+    lines += [
+        "",
+        "## Optional",
+        "",
+        "- [README](README.md): Project overview, quickstart, workflows, and verification invariants.",
+        "- [Architecture Specification](ARCHITECTURE.md): Conversion pipeline stages and index synchronization layout.",
+        "- [Mathematical Kernel Architecture](docs/MATHEMATICAL_KERNEL_ARCHITECTURE.md): Formal specification of MPHF, Elias-Fano, and DAG kernels.",
+        "- [MCP Connection Guide](mcp-guide.md): Remote HTTP (`https://rbi-archive.pages.dev/mcp`) and local stdio (`npx rbi-doc-mcp --local`) setup.",
+        "- [Citation Metadata](CITATION.cff): Standard CFF 1.2.0 bibliographic citation metadata.",
+        "- [Integrity Audit Report](AUDIT.md): Latest 12-gate verification status.",
+        "",
+    ]
     _write(os.path.join(repo_root, "llms-full.txt"), "\n".join(lines))
 
 
 def _build_root_index(repo_root: str, total: int, done: int, by_folder: Counter, by_folder_done: Counter,
                       by_year: Counter, by_year_done: Counter) -> None:
     summary, _pct = _summary_block(total, done, by_folder, by_folder_done)
+    existing_path = os.path.join(repo_root, "INDEX.md")
+    preserved_dynamic = ""
+    if os.path.exists(existing_path):
+        with open(existing_path, encoding="utf-8") as ef:
+            existing_text = ef.read()
+        start_m = "<!-- DYNAMIC_STATS_START -->"
+        end_m = "<!-- DYNAMIC_STATS_END -->"
+        if start_m in existing_text and end_m in existing_text:
+            s_i = existing_text.find(start_m)
+            e_i = existing_text.find(end_m, s_i)
+            if e_i != -1:
+                preserved_dynamic = "\n" + existing_text[s_i:e_i + len(end_m)] + "\n"
     lines = [
         "# RBI Regulatory Archive 1991-2026 - Index",
         "",
@@ -355,7 +388,7 @@ def _build_root_index(repo_root: str, total: int, done: int, by_folder: Counter,
         "- [Causal Citation & Consequence Graph](index/agent_router/citation_and_consequence_graph.jsonl)",
         "- [URL Lookup Shards (256 Shards)](index/url_shards/)",
         "- [Yearly Sharded Catalogs](manifest/catalog/)",
-        "- [Schema.org Legislation & Dataset JSON-LD](seo/schema_org_dataset.jsonld)",
+        "- [Schema.org Dataset JSON-LD](seo/schema_org_dataset.jsonld)",
         "- [XML Sitemap Index](seo/sitemap_index.xml)",
         "",
         "## Categories",
@@ -373,7 +406,8 @@ def _build_root_index(repo_root: str, total: int, done: int, by_folder: Counter,
             f"[index](index/by_year/{year}.md) |"
         )
     lines.append("")
-    _write(os.path.join(repo_root, "INDEX.md"), "\n".join(lines))
+    content = "\n".join(lines) + preserved_dynamic
+    _write(existing_path, content)
 
 
 def _build_category_indexes(repo_root: str, inventory_rows: list[dict], ledger_by_path: dict) -> None:
@@ -667,11 +701,10 @@ def build_all(repo_root: str, ledger_rows: list[dict], inventory_rows: list[dict
     from .statutory_indexer import build_agent_router
     build_agent_router(repo_root, inventory_rows, ledger_rows)
 
-    # SEO & AEO metadata generation
-    from .dynamic_meta import build_schema_org_jsonld, build_sitemap_index, sync_github_repo_metadata
+    # SEO & AEO metadata generation (never mutates live GitHub repo settings during offline/PR runs)
+    from .dynamic_meta import build_schema_org_jsonld, build_sitemap_index
     build_schema_org_jsonld(repo_root)
     build_sitemap_index(repo_root)
-    sync_github_repo_metadata(repo_root)
 
     update_readme_progress(repo_root, total, done, by_folder, by_folder_done)
     return {

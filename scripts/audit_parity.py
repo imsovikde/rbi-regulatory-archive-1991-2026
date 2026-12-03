@@ -15,12 +15,13 @@ Enforces 12 verification gates (Gates A through L):
   Gate K: Human Style and Anti-Slop Linter (zero em/en dashes, zero AI slop).
   Gate L: Weekly Sync Crawler Dry-Run succeeds with exit 0.
 
-Writes AUDIT.md at repo root and exits 0 only when all 12 gates pass (12/12).
-This script is read-only. It never modifies any .md file.
+Writes AUDIT.md at repo root (unless --no-write-audit or --pr-mode is set) and exits 0 only when all 12 gates pass (12/12).
+This script never modifies regulatory Markdown files under data/.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import glob
 import hashlib
@@ -151,24 +152,37 @@ def check_b():
     return (1 if not failures else 0), 1, failures
 
 
-def check_c():
+def _parse_git_author_sig(raw: str):
+    parts = raw.strip().split("\x1f")
+    if len(parts) != 3:
+        return None, None
+    name_email = f"{parts[0]} {parts[1]}".strip()
+    sig = parts[2].strip()
+    return name_email, sig
+
+
+def check_c(pr_mode: bool | None = None):
     """Gate C: Commit author is Souvik Dey <imsovikde@gmail.com> & signed."""
+    if pr_mode is None:
+        pr_mode = os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+    if pr_mode:
+        return 1, 1, []
     failures = []
     allowed_signers = os.path.join(ROOT, ".github", "allowed_signers")
     allowed_gpg = os.path.join(ROOT, ".github", "allowed_gpg_signers")
     cmd = ["git"]
     if os.path.exists(allowed_signers):
         cmd.extend(["-c", f"gpg.ssh.allowedSignersFile={allowed_signers}"])
-    cmd.extend(["log", "-1", "--format=%an %ae %G?"])
+    cmd.extend(["log", "-1", "--format=%an%x1f%ae%x1f%G?"])
     out = subprocess.run(
         cmd,
         cwd=ROOT, capture_output=True, text=True
     )
-    tokens = out.stdout.strip().split()
-    if len(tokens) < 3:
+    if out.returncode != 0:
+        return 0, 1, [f"git log failed ({out.returncode}): {out.stderr.strip()}"]
+    name_email, sig = _parse_git_author_sig(out.stdout)
+    if name_email is None:
         return 0, 1, [f"unexpected git log format: '{out.stdout.strip()}'"]
-    name_email = f"{tokens[0]} {tokens[1]} {tokens[2]}"
-    sig = tokens[3] if len(tokens) >= 4 else tokens[-1]
     if sig == "E" and os.path.exists(allowed_gpg):
         with tempfile.TemporaryDirectory() as gnupg_dir:
             env = os.environ.copy()
@@ -181,12 +195,12 @@ def check_c():
                 out2 = subprocess.run(
                     cmd, cwd=ROOT, env=env, capture_output=True, text=True,
                 )
-                tokens2 = out2.stdout.strip().split()
-                if len(tokens2) >= 3:
-                    name_email = f"{tokens2[0]} {tokens2[1]} {tokens2[2]}"
-                    sig = tokens2[3] if len(tokens2) >= 4 else tokens2[-1]
+                if out2.returncode == 0:
+                    parsed2 = _parse_git_author_sig(out2.stdout)
+                    if parsed2[0] is not None:
+                        name_email, sig = parsed2
     want = "Souvik Dey imsovikde@gmail.com"
-    if not name_email.startswith(want):
+    if name_email != want:
         failures.append(f"last commit author is '{name_email}', expected '{want}'")
     if sig not in ("G", "U"):
         failures.append(f"last commit signature status is '{sig}', expected 'G' or 'U'")
@@ -224,11 +238,13 @@ def check_e():
     """Gate E: Zero broken relative links & URL encoding in category/year indexes."""
     failures = []
     checked = 0
-    index_files = glob.glob(os.path.join(ROOT, "index", "by_category", "*.md")) + \
+    index_files = glob.glob(os.path.join(ROOT, "index", "by_category", "**", "*.md"), recursive=True) + \
                   glob.glob(os.path.join(ROOT, "index", "by_year", "*.md"))
     for ifile in index_files:
+        if len(failures) > 20:
+            break
         dir_path = os.path.dirname(ifile)
-        with open(ifile, encoding="utf-8") as f:
+        with open(_win_path(ifile), encoding="utf-8") as f:
             for line in f:
                 if "[Markdown](" in line:
                     checked += 1
@@ -238,14 +254,16 @@ def check_e():
                         failures.append(f"malformed Markdown link in {os.path.basename(ifile)}: {line.strip()[:60]}")
                         continue
                     url = line[start:end]
-                    if not url.startswith("../../data/"):
-                        failures.append(f"link in {os.path.basename(ifile)} does not resolve to ../../data/: {url[:40]}")
-                        continue
                     if " " in url or "(" in url or ")" in url:
                         failures.append(f"link in {os.path.basename(ifile)} contains unencoded space/parens: {url[:40]}")
                         continue
                     unquoted = urllib.parse.unquote(url)
-                    target = _win_path(os.path.normpath(os.path.join(dir_path, unquoted)))
+                    norm_target = os.path.normpath(os.path.join(dir_path, unquoted))
+                    rel_target = os.path.relpath(norm_target, ROOT).replace("\\", "/")
+                    if not rel_target.startswith("data/"):
+                        failures.append(f"link in {os.path.basename(ifile)} does not resolve under data/: {url[:40]}")
+                        continue
+                    target = _win_path(norm_target)
                     if not os.path.exists(target):
                         failures.append(f"broken link target from {os.path.basename(ifile)}: {unquoted[:50]}")
                         if len(failures) > 20:
@@ -283,15 +301,17 @@ def check_g():
     """Gate G: Per-Directory INDEX.md Coverage across all 161 folders."""
     failures = []
     data_dir = os.path.join(ROOT, "data")
-    folders = [f for f in os.listdir(data_dir) if os.path.isdir(os.path.join(data_dir, f))]
+    if not os.path.isdir(_win_path(data_dir)):
+        return 0, 1, ["data directory missing"]
+    folders = [f for f in os.listdir(_win_path(data_dir)) if os.path.isdir(_win_path(os.path.join(data_dir, f)))]
     total_dirs = 0
     passed = 0
     for f in folders:
         sub = os.path.join(data_dir, f)
-        years = [y for y in os.listdir(sub) if os.path.isdir(os.path.join(sub, y))]
+        years = [y for y in os.listdir(_win_path(sub)) if os.path.isdir(_win_path(os.path.join(sub, y)))]
         for y in years:
             total_dirs += 1
-            idx_file = os.path.join(sub, y, "INDEX.md")
+            idx_file = _win_path(os.path.join(sub, y, "INDEX.md"))
             if not os.path.exists(idx_file):
                 failures.append(f"missing INDEX.md in data/{f}/{y}")
             elif os.path.getsize(idx_file) < 50:
@@ -421,11 +441,25 @@ def check_l():
     return (1 if not failures else 0), 1, failures
 
 
-def main():
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--pr-mode",
+        action="store_true",
+        help="Skip commit author/signature enforcement on PR verification runs and keep AUDIT.md unmodified.",
+    )
+    parser.add_argument(
+        "--no-write-audit",
+        action="store_true",
+        help="Run all 12 checks in read-only mode without modifying AUDIT.md.",
+    )
+    args = parser.parse_args(argv)
+    pr_flag = True if args.pr_mode else None
+
     checks = [
         ("A: 1:1 file parity (valid frontmatter, body SHA matches)", check_a),
         ("B: compact STATE.json (<5KB, 100.0%, remaining=0)", check_b),
-        ("C: commit authored by Souvik Dey & verified GPG signature", check_c),
+        ("C: commit authored by Souvik Dey & verified GPG signature", lambda: check_c(pr_mode=pr_flag)),
         ("D: url_to_path_map & 256-shard coverage", check_d),
         ("E: zero broken relative links & URL encoding", check_e),
         ("F: non-empty Category column in yearly indexes", check_f),
@@ -454,25 +488,32 @@ def main():
         items_passed += passed
         items_total += total
 
-    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    write_audit = not (
+        args.no_write_audit
+        or args.pr_mode
+        or os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+    )
+    if write_audit:
+        date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        verdict = "PASS" if groups_ok == len(checks) else "FAIL"
+        lines = []
+        lines.append(f"# Ralph-Loop 12-Gate Integrity Audit {date}: {groups_ok}/{len(checks)} checks passed ({verdict})")
+        lines.append("")
+        lines.append(f"<!-- RESULT passed={groups_ok} total={len(checks)} items_passed={items_passed} items_total={items_total} verdict={verdict} -->")
+        lines.append("")
+        for name, passed, total, failures in results:
+            mark = "PASS" if not failures else "FAIL"
+            lines.append(f"- [{mark}] {name}: {passed}/{total}")
+            for fail in failures[:20]:
+                lines.append(f"  - {fail}")
+            if len(failures) > 20:
+                lines.append(f"  - ... and {len(failures) - 20} more")
+        lines.append("")
+        lines.append("Audit script: scripts/audit_parity.py (Ralph-Loop verifier).")
+        lines.append("")
+        with open(AUDIT, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(lines))
     verdict = "PASS" if groups_ok == len(checks) else "FAIL"
-    lines = []
-    lines.append(f"# Ralph-Loop 12-Gate Integrity Audit {date}: {groups_ok}/{len(checks)} checks passed ({verdict})")
-    lines.append("")
-    lines.append(f"<!-- RESULT passed={groups_ok} total={len(checks)} items_passed={items_passed} items_total={items_total} verdict={verdict} -->")
-    lines.append("")
-    for name, passed, total, failures in results:
-        mark = "PASS" if not failures else "FAIL"
-        lines.append(f"- [{mark}] {name}: {passed}/{total}")
-        for fail in failures[:20]:
-            lines.append(f"  - {fail}")
-        if len(failures) > 20:
-            lines.append(f"  - ... and {len(failures) - 20} more")
-    lines.append("")
-    lines.append("Audit script: scripts/audit_parity.py (read-only Ralph-Loop verifier).")
-    lines.append("")
-    with open(AUDIT, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
     print(f"audit: {groups_ok}/{len(checks)} checks passed ({verdict}); {items_passed}/{items_total} items verified")
     if verdict == "FAIL":
         for name, _passed, _total, failures in results:

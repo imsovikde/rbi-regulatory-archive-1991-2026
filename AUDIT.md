@@ -1,12 +1,12 @@
-# Ralph-Loop 12-Gate Integrity Audit 2026-11-30: 12/12 checks passed (PASS)
+# Ralph-Loop 12-Gate Integrity Audit 2026-12-03: 12/12 checks passed (PASS)
 
-<!-- RESULT passed=12 total=12 items_passed=265279 items_total=265279 verdict=PASS -->
+<!-- RESULT passed=12 total=12 items_passed=353647 items_total=353647 verdict=PASS -->
 
 - [PASS] A: 1:1 file parity (valid frontmatter, body SHA matches): 88368/88368
 - [PASS] B: compact STATE.json (<5KB, 100.0%, remaining=0): 1/1
 - [PASS] C: commit authored by Souvik Dey & verified GPG signature: 1/1
 - [PASS] D: url_to_path_map & 256-shard coverage: 1/1
-- [PASS] E: zero broken relative links & URL encoding: 88368/88368
+- [PASS] E: zero broken relative links & URL encoding: 176736/176736
 - [PASS] F: non-empty Category column in yearly indexes: 88374/88374
 - [PASS] G: per-directory INDEX.md coverage across all data folders: 161/161
 - [PASS] H: catalog shards & zero dead master_catalog.jsonl links: 1/1
@@ -15,4 +15,4 @@
 - [PASS] K: human style linter passes zero ai slop and zero em/en dashes: 1/1
 - [PASS] L: weekly sync crawler dry-run operational: 1/1
 
-Audit script: scripts/audit_parity.py (read-only Ralph-Loop verifier).
+Audit script: scripts/audit_parity.py (Ralph-Loop verifier).

@@ -37,14 +37,14 @@ jobs:
     timeout-minutes: 300
     steps:
       - name: Checkout Repository with Personal Token
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GH_PAT }}
           ref: main
           fetch-depth: 0
 
       - name: Configure Verified Commit Signing for Souvik Dey (imsovikde)
-        uses: crazy-max/ghaction-import-gpg@v6
+        uses: crazy-max/ghaction-import-gpg@v7
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
@@ -75,7 +75,7 @@ jobs:
             qpdf
 
       - name: Set Up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -185,7 +185,7 @@ jobs:
           FORCE_REBUILD: ${{ inputs.force_rebuild_indexes == true && 'true' || 'false' }}
         run: |
           CONVERTED=$(python3 -c "import json, os; d=json.load(open('.cache/sync/conversion_report.json')) if os.path.exists('.cache/sync/conversion_report.json') else {}; print(d.get('converted_count', 0))")
-          CHANGED=$(git status --porcelain -- data/ index/ manifest/ seo/ sync/ README.md INDEX.md PROGRESS.md STATE.json llms*.txt | wc -l)
+          CHANGED=$(git status --porcelain -- data/ index/ manifest/ seo/ sync/ README.md INDEX.md ARCHITECTURE.md PROGRESS.md STATE.json CITATION.cff robots.txt llms*.txt | wc -l)
           if [ "${CONVERTED}" -eq "0" ] && [ "${CHANGED}" -eq "0" ] && [ "${FORCE_REBUILD}" != "true" ]; then
             echo "Zero new conversions and clean tree; skipping downstream index/FTS5 rebuild."
             exit 0
@@ -208,14 +208,15 @@ jobs:
               dst.write(cctx.compress(src.read()))
           os.remove("rbi_doc_mcp_fts5.sqlite")
           PY
-          python3 _pipeline/hf_readme_updater.py || true
-          python3 -c "from src.rbi_pipeline.dynamic_meta import sync_github_repo_metadata; sync_github_repo_metadata('.')" || true
+          if [ -f "_pipeline/hf_readme_updater.py" ]; then
+            python3 _pipeline/hf_readme_updater.py
+          fi
 
       - name: Run Pre-Commit Link, Style, and 12-Gate Integrity Verification
         env:
           FORCE_REBUILD: ${{ inputs.force_rebuild_indexes == true && 'true' || 'false' }}
         run: |
-          CHANGED=$(git status --porcelain -- data/ index/ manifest/ seo/ sync/ README.md INDEX.md ARCHITECTURE.md PROGRESS.md STATE.json llms*.txt rbi_doc_mcp_fts5.sqlite.zst | wc -l)
+          CHANGED=$(git status --porcelain -- data/ index/ manifest/ seo/ sync/ README.md INDEX.md ARCHITECTURE.md PROGRESS.md STATE.json CITATION.cff robots.txt llms*.txt rbi_doc_mcp_fts5.sqlite.zst | wc -l)
           if [ "${CHANGED}" -eq "0" ] && [ "${FORCE_REBUILD}" != "true" ]; then
             echo "No sync changes to verify."
             exit 0

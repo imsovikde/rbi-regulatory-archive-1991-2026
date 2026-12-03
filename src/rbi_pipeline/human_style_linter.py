@@ -39,19 +39,36 @@ DEFAULT_TARGETS = [
     "INDEX.md",
     "llms.txt",
     "llms-full.txt",
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "mcp-guide.md",
 ]
 
 
 def lint_text(text: str, filename: str = "") -> list[str]:
     violations: list[str] = []
     lines = text.splitlines()
+    in_code_fence = False
 
     for idx, line in enumerate(lines, 1):
-        # 1. Em dash (\u2014) and En dash (\u2013)
+        stripped = line.lstrip()
+        if stripped.startswith(("```", "~~~")):
+            in_code_fence = not in_code_fence
+            continue
+
+        # 1. Em dash (\u2014), En dash (\u2013), and spaced double hyphen (--) in prose
         if "\u2014" in line:
             violations.append(f"{filename}:{idx}: contains em dash (\\u2014). Use comma, colon, or hyphen instead.")
         if "\u2013" in line:
             violations.append(f"{filename}:{idx}: contains en dash (\\u2013). Use hyphen (-) instead.")
+        if not in_code_fence:
+            prose_only = re.sub(r"`[^`]*`", "", line)
+            if re.search(r"\s--\s", prose_only):
+                violations.append(f"{filename}:{idx}: contains spaced double hyphen (' -- '). Use comma, colon, or parentheses instead.")
 
         # 2. AI slop vocabulary
         for word in BANNED_WORDS:

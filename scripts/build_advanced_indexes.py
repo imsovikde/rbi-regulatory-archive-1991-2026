@@ -321,13 +321,16 @@ def build_advanced_indexes(repo_root: str):
     done_count = sum(1 for r in records if (r.get("status") or "").upper() == "DONE") or len(records)
     schema_dataset = {
         "@context": "https://schema.org",
-        "@type": ["Dataset", "Legislation"],
+        "@type": "Dataset",
         "name": f"Reserve Bank of India (RBI) Regulatory Archive 1991-{year_max}",
         "alternateName": "RBI Regulatory Markdown Archive",
         "description": f"Agent-first Markdown index for Reserve Bank of India regulations (1991-{year_max}) with SHA-256 verification, statutory graph routing, and llms.txt.",
         "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
-        "sameAs": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
-        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sameAs": [
+            "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
+            "https://rbi-archive.pages.dev/",
+        ],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isAccessibleForFree": True,
         "creator": {
             "@type": "Person",
@@ -340,15 +343,15 @@ def build_advanced_indexes(repo_root: str):
             "name": "Souvik Dey",
             "url": "https://github.com/imsovikde",
         },
-        "spatialCoverage": "India",
-        "jurisdiction": "Reserve Bank of India",
+        "spatialCoverage": {"@type": "Place", "name": "India"},
         "variableMeasured": [
             {"@type": "PropertyValue", "name": "total_documents", "value": len(records)},
             {"@type": "PropertyValue", "name": "converted_documents", "value": done_count},
         ],
     }
-    with open(os.path.join(repo_root, "index", "seo_schema_dataset.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(repo_root, "index", "seo_schema_dataset.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(schema_dataset, f, indent=2)
+        f.write("\n")
 
     # 9. F19: robots.txt at repo root
     robots_txt = (
@@ -356,15 +359,19 @@ def build_advanced_indexes(repo_root: str):
         "Allow: /\n\n"
         "User-agent: GPTBot\n"
         "Allow: /\n\n"
+        "User-agent: OAI-SearchBot\n"
+        "Allow: /\n\n"
         "User-agent: ClaudeBot\n"
         "Allow: /\n\n"
         "User-agent: PerplexityBot\n"
         "Allow: /\n\n"
         "User-agent: Google-Extended\n"
         "Allow: /\n\n"
+        "User-agent: Applebot-Extended\n"
+        "Allow: /\n\n"
         "Sitemap: https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/seo/sitemap_index.xml\n"
     )
-    with open(os.path.join(repo_root, "robots.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(repo_root, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(robots_txt)
 
     # 10. F22: index/glossary.json

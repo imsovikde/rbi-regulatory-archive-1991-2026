@@ -5,3 +5,13 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    reviewers:
+      - "imsovikde"
+    labels:
+      - "dependencies"
+      - "github_actions"
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"

@@ -8,31 +8,36 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: rbi-integrity-check
+  group: rbi-integrity-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   verify:
+    name: Verify Index Integrity
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Configure SSH Allowed Signers
         run: |
           git config --global gpg.ssh.allowedSignersFile "${GITHUB_WORKSPACE}/.github/allowed_signers"
 
       - name: Set Up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install Dependencies
         run: |
-          pip install zstandard
+          pip install zstandard pyyaml
 
       - name: Verify Zero Broken Links
         run: |
@@ -44,4 +49,4 @@ jobs:
 
       - name: Run 12-Gate Integrity Audit
         run: |
-          python3 scripts/audit_parity.py
+          python3 scripts/audit_parity.py --no-write-audit

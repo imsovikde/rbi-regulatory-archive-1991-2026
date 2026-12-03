@@ -1,0 +1,104 @@
+name: "Release and Provenance Attestation"
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v2026.12.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+  discussions: write
+
+jobs:
+  release:
+    name: Build Release Bundle, Attest, and Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve and validate release tag
+        id: rel
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_TAG}" ]; then
+            TAG="${INPUT_TAG}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          if ! printf '%s' "${TAG}" | grep -Eq '^v[0-9]{4}\.[0-9]{2}\.[0-9]+$'; then
+            echo "ERROR: release tag '${TAG}' must match vYYYY.MM.N" >&2
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install Zstandard
+        run: |
+          python -m pip install --upgrade pip
+          pip install zstandard
+
+      - name: Compile compressed FTS5 database and checksum
+        run: |
+          set -euo pipefail
+          python3 scripts/compile_sqlite_fts5.py
+          python3 - << 'PY'
+          import os, zstandard as zstd
+          dict_path = "index/rbi_corpus.zdict"
+          if os.path.exists(dict_path):
+              with open(dict_path, "rb") as df:
+                  zdict = zstd.ZstdCompressionDict(df.read())
+              cctx = zstd.ZstdCompressor(level=12, dict_data=zdict)
+          else:
+              cctx = zstd.ZstdCompressor(level=12)
+          with open("rbi_doc_mcp_fts5.sqlite", "rb") as src, open("rbi_doc_mcp_fts5.sqlite.zst", "wb") as dst:
+              dst.write(cctx.compress(src.read()))
+          os.remove("rbi_doc_mcp_fts5.sqlite")
+          PY
+          sha256sum rbi_doc_mcp_fts5.sqlite.zst > rbi_doc_mcp_fts5.sqlite.zst.sha256
+
+      - name: Generate build provenance attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: "rbi_doc_mcp_fts5.sqlite.zst"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REL_TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if gh release view "${REL_TAG}" >/dev/null 2>&1; then
+            gh release upload "${REL_TAG}" \
+              rbi_doc_mcp_fts5.sqlite.zst \
+              rbi_doc_mcp_fts5.sqlite.zst.sha256 \
+              --clobber
+          else
+            gh release create "${REL_TAG}" \
+              rbi_doc_mcp_fts5.sqlite.zst \
+              rbi_doc_mcp_fts5.sqlite.zst.sha256 \
+              --generate-notes \
+              --discussion-category "Announcements" || \
+            gh release create "${REL_TAG}" \
+              rbi_doc_mcp_fts5.sqlite.zst \
+              rbi_doc_mcp_fts5.sqlite.zst.sha256 \
+              --generate-notes
+          fi
