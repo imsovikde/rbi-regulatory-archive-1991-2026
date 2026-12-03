@@ -1,0 +1,35 @@
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cff text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.jsonld text eol=lf
+*.xml text eol=lf
+
+manifest/sha256_conversion_ledger.csv -text
+
+*.bin binary
+*.zst binary
+*.zdict binary
+*.sqlite binary
+*.png binary
+*.jpg binary
+*.ico binary
+
+data/** linguist-documentation
+docs/** linguist-documentation
+index/** linguist-generated
+manifest/** linguist-generated
+seo/** linguist-generated
+llms*.txt linguist-documentation
+llms-full.txt linguist-generated
+llms-*.txt linguist-generated
+STATE.json linguist-generated
+INDEX.md linguist-generated
+PROGRESS.md linguist-generated
+AUDIT.md linguist-generated
+*.zst linguist-generated

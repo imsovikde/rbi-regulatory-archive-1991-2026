@@ -1,0 +1,20 @@
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Propose new datasets, statutory graph features, index shards, or developer workflows.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the idea and who benefits from it.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Motivation and Design Notes
+      description: Explain how this fits the archive's deterministic indexing and parity invariants.
+    validations:
+      required: true

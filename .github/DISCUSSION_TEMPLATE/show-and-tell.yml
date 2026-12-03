@@ -1,0 +1,17 @@
+title: "[Showcase]: "
+body:
+  - type: markdown
+    attributes:
+      value: Share compliance tools, RAG pipelines, legal research notebooks, or agent workflows built on this archive.
+  - type: textarea
+    id: project
+    attributes:
+      label: What You Built
+      description: Summarize your project and how it uses the Markdown archive, URL shards, or MCP endpoint.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Repository or Demo URL (optional)
+      description: Public link to your tool, paper, or article.

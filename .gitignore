@@ -59,7 +59,34 @@ venv/
 
 .venv/
 
-*_secret*
+*.secret.*
+.secrets*
+.dev.vars
+build/
+node_modules/
+.agents/
+logo_for_rbi_website.png
+rbi-company-logo.jpg
+rbi_org_in_favicon.ico
+src/rbi_pipeline/math_kernel/compile_pthash.py
+scripts/build_v2_catalog.py
+scripts/check_r2_count.py
+scripts/compile_bq1_vectors.py
+scripts/count_r2.py
+scripts/inspect_db.py
+scripts/inspect_schema.py
+scripts/load_v2_batches.py
+scripts/populate_fts_chunked.py
+scripts/purge_source_r2_bucket.py
+scripts/run_full_d1_ingest.py
+scripts/seed_auxiliary_tables.py
+scripts/test_r2_header.py
+scripts/test_r2_meta.py
+scripts/test_r2_rest.py
+scripts/upload_to_r2.py
+scripts/verify_live_auth_suite.py
+scripts/verify_r2_upload.py
+scripts/verify_sha256_ledger.py
 
 *.key
 
@@ -71,10 +98,13 @@ venv/
 # of this repository and must always be committed.
 
 !data/
+!data/**
 
 !manifest/
+!manifest/**
 
 !index/
+!index/**
 
 !STATE.json
 

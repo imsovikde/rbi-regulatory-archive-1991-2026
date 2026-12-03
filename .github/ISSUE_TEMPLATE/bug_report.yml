@@ -1,32 +1,45 @@
 name: Bug Report
-description: Report an issue or unexpected behavior in the MCP server
+description: Report a broken index link, conversion defect, or pipeline failure
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Thank you for reporting a bug. Please provide clear details and reproducible steps.
+      value: Provide reproducible details for the archive pipeline, index file, or verification script affected.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Conversion pipeline (src/rbi_pipeline/converter.py or runner.py)
+        - Weekly RBI crawler or sync (rbi_crawler.py or register_new_documents.py)
+        - Indexer, llms.txt, or agent router (indexer.py or statutory_indexer.py)
+        - Mathematical kernel (src/rbi_pipeline/math_kernel/)
+        - Audit or verification scripts (scripts/audit_parity.py or verify_links.py)
+        - Documentation or workflows
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:
       label: Description
-      description: Describe what happened and what you expected instead.
+      description: Describe what occurred and what you expected instead.
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
       label: Steps to Reproduce
-      description: Provide the exact request payload or code snippet used.
+      description: Include the exact command, file path, or document identifier.
       placeholder: |
-        1. Call tool 'resolve_rbi_doc' with argument '{"identifier": "..."}'
-        2. Observe response ...
+        1. Run `python scripts/verify_links.py`
+        2. Inspect path `data/...` or circular reference `RBI/...`
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
       label: Environment
-      description: Include client version, Node version, OS, and client type (Claude Code, Cursor, Python).
+      description: Python version, OS, and commit SHA (`git rev-parse --short HEAD`).
     validations:
       required: true

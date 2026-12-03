@@ -47,7 +47,7 @@ chain to the same primary fingerprint and both verify on GitHub.
 | Created | 2026-11-13 |
 | Expires | 2028-11-12 |
 | GnuPG version | 2.5.24 |
-| GnuPG home | `C:\Users\imsov\AppData\Roaming\gnupg` |
+| GnuPG home | `%APPDATA%\gnupg` |
 | Pinentry | `C:/Program Files/Gpg4win/bin/pinentry-w32.exe` (GUI dialog) |
 
 This key is treated as a **dedicated signing key**, separate from any personal

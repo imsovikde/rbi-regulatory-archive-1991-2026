@@ -1,0 +1,20 @@
+RBI Regulatory Archive 1991-2026: Agent-First Markdown
+Copyright 2026 Souvik Dey (imsovikde)
+
+Software and Index Licensing Scope:
+The Apache License, Version 2.0 in LICENSE covers the conversion pipeline
+source code (src/rbi_pipeline/), mathematical kernels (libRbiKernel),
+verification scripts (scripts/, tests/), schemas, and generated index metadata.
+
+Public Regulatory Source Materials:
+The regulatory circulars, notifications, master directions, master circulars,
+draft guidelines, and press releases mirrored under data/ and in the upstream
+Hugging Face PDF archive (imsovikde/rbi-regulatory-archive-1991-2026) are
+public publications of the Reserve Bank of India (RBI). No copyright is
+claimed over those source documents.
+
+Non-Affiliation Notice:
+This repository is an independent open-source archival and indexing project.
+It is not affiliated with, endorsed by, sponsored by, or connected to the
+Reserve Bank of India. For binding legal reliance, always verify texts against
+official RBI publications and SHA-256 digests recorded in the manifest ledger.

@@ -1,0 +1,32 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+      - duplicate
+      - invalid
+      - wontfix
+  categories:
+    - title: Breaking Changes
+      labels:
+        - breaking-change
+    - title: Features and Indexing
+      labels:
+        - enhancement
+        - feat
+    - title: Bug Fixes and Integrity
+      labels:
+        - bug
+        - fix
+    - title: Security and CI
+      labels:
+        - security
+        - github_actions
+    - title: Documentation and AEO
+      labels:
+        - documentation
+    - title: Dependencies
+      labels:
+        - dependencies
+    - title: Other Changes
+      labels:
+        - "*"

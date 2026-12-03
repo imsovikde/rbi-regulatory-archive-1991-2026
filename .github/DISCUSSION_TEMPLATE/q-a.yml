@@ -1,0 +1,23 @@
+title: "[Q&A]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: Ask questions about querying RBI regulations, resolving circular numbers, using `llms.txt`, or connecting via MCP.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: State what regulation, index file, or integration workflow you are trying to use.
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Circular Reference, Document ID, or Path (optional)
+      description: Example `RBI/2017-18/15` or `index/agent_router/TRIAGE_GUIDE.md`
+  - type: textarea
+    id: tried
+    attributes:
+      label: What You Checked
+      description: List any commands, endpoints, or index files you already tried.

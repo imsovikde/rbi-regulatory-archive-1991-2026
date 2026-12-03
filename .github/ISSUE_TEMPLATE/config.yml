@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Complete MCP Connection & Tool Guide
+  - name: Questions and Community Q&A (Discussions)
+    url: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/discussions/categories/q-a
+    about: Ask questions about RBI circular lookup, statutory routing, or MCP setup here.
+  - name: Report a Security Vulnerability
+    url: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/security/advisories/new
+    about: Submit security advisories privately instead of opening a public issue.
+  - name: MCP Connection and Local CLI Guide
     url: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/blob/main/mcp-guide.md
-    about: Read integration guides for Claude, Cursor, VS Code, Windsurf, and HTTP MCP clients.
-  - name: libRbiKernel Mathematical Architecture
-    url: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026/blob/main/docs/MATHEMATICAL_KERNEL_ARCHITECTURE.md
-    about: Read public derivations of MPHF, Elias-Fano, DAG, and CDC kernels.
+    about: Read connection setup for Claude, Cursor, VS Code, Windsurf, and npx rbi-doc-mcp --local.
