@@ -1,61 +1,73 @@
-# RBI Regulatory Archive 1991-2026 - llms-full.txt
+# RBI Regulatory Archive 1991-2026 (Full Directory)
 
-Exhaustive agent directory. Every category index and every yearly index, with conversion counts.
+> Complete LLM navigation map listing every agent router, category index, per-category llms file, and yearly index from 1991 through 2026.
 
-## Agent Navigation & Triage
+## Agent Navigation and Triage
 
-- Triage Guide: index/agent_router/TRIAGE_GUIDE.md
-- Statutory FAQ: index/agent_router/AEO_REGULATORY_FAQ.md
-- Master Directions by Entity: index/agent_router/active_master_directions_by_entity.md
-- Circular Reference Map: index/agent_router/circular_ref_to_path.json
-- Citation & Consequence Graph: index/agent_router/citation_and_consequence_graph.jsonl
-- Schema.org Dataset: seo/schema_org_dataset.jsonld
-- URL Lookup Shards: index/url_shards/<00..ff>.json
-- Yearly Sharded Catalog: manifest/catalog/<YYYY>.jsonl
+- [AI Agent Triage Guide](index/agent_router/TRIAGE_GUIDE.md): 5-tier statutory hierarchy and 3-call retrieval protocol.
+- [AEO Statutory Regulatory FAQ](index/agent_router/AEO_REGULATORY_FAQ.md): Standalone regulatory Q&A with controlling Master Direction citations.
+- [Active Master Directions by Entity](index/agent_router/active_master_directions_by_entity.md): Controlling law organized by regulated entity.
+- [Circular Reference Map](index/agent_router/circular_ref_to_path.json): Official circular numbers mapped to Markdown paths.
+- [Causal Citation and Consequence Graph](index/agent_router/citation_and_consequence_graph.jsonl): Supersession, amendment, and penalty edges.
+- [Schema.org Dataset JSON-LD](seo/schema_org_dataset.jsonld): Dataset structured metadata.
+- [URL Lookup Master Map](index/url_to_path_map.json): Full direct-URL to Markdown path lookup table.
+- [Sample URL Lookup Shard (`00.json`)](index/url_shards/00.json): Example prefix shard from the 256-shard `index/url_shards/<00..ff>.json` directory.
+- [SHA-256 Conversion Ledger](manifest/sha256_conversion_ledger.csv): Master PDF and Markdown SHA-256 checksum ledger.
+- [Latest Yearly Catalog (`2026.jsonl`)](manifest/catalog/2026.jsonl): Example shard from `manifest/catalog/<YYYY>.jsonl` (`1992` through `2026`).
 
-## Category indexes
+## Category Indexes
 
-- index/by_category/Master-Directions.md
-- index/by_category/Notifications.md
-- index/by_category/Master-Circulars.md
-- index/by_category/Draft-Notifications-Guidelines.md
-- index/by_category/Circulars.md
-- index/by_category/Press-Releases.md
+- [Master-Directions](index/by_category/Master-Directions.md): All converted Markdown documents in `Master-Directions` (category feed: [`llms-master_directions.txt`](llms-master_directions.txt)).
+- [Notifications](index/by_category/Notifications.md): All converted Markdown documents in `Notifications` (category feed: [`llms-notifications.txt`](llms-notifications.txt)).
+- [Master-Circulars](index/by_category/Master-Circulars.md): All converted Markdown documents in `Master-Circulars` (category feed: [`llms-master_circulars.txt`](llms-master_circulars.txt)).
+- [Draft-Notifications-Guidelines](index/by_category/Draft-Notifications-Guidelines.md): All converted Markdown documents in `Draft-Notifications-Guidelines` (category feed: [`llms-draft_notifications_guidelines.txt`](llms-draft_notifications_guidelines.txt)).
+- [Circulars](index/by_category/Circulars.md): All converted Markdown documents in `Circulars` (category feed: [`llms-circulars.txt`](llms-circulars.txt)).
+- [Press-Releases](index/by_category/Press-Releases.md): All converted Markdown documents in `Press-Releases` (category feed: [`llms-press_releases.txt`](llms-press_releases.txt)).
 
-## Yearly indexes
+## Yearly Indexes
 
-- 1992: 100/100 converted, index/by_year/1992.md, index/by_year/1992.json
-- 1993: 53/53 converted, index/by_year/1993.md, index/by_year/1993.json
-- 1994: 36/36 converted, index/by_year/1994.md, index/by_year/1994.json
-- 1995: 18/18 converted, index/by_year/1995.md, index/by_year/1995.json
-- 1996: 4/4 converted, index/by_year/1996.md, index/by_year/1996.json
-- 1997: 132/132 converted, index/by_year/1997.md, index/by_year/1997.json
-- 1998: 668/668 converted, index/by_year/1998.md, index/by_year/1998.json
-- 1999: 1772/1772 converted, index/by_year/1999.md, index/by_year/1999.json
-- 2000: 2360/2360 converted, index/by_year/2000.md, index/by_year/2000.json
-- 2001: 2136/2136 converted, index/by_year/2001.md, index/by_year/2001.json
-- 2002: 2220/2220 converted, index/by_year/2002.md, index/by_year/2002.json
-- 2003: 2124/2124 converted, index/by_year/2003.md, index/by_year/2003.json
-- 2004: 2154/2154 converted, index/by_year/2004.md, index/by_year/2004.json
-- 2005: 2463/2463 converted, index/by_year/2005.md, index/by_year/2005.json
-- 2006: 2737/2737 converted, index/by_year/2006.md, index/by_year/2006.json
-- 2007: 3081/3081 converted, index/by_year/2007.md, index/by_year/2007.json
-- 2008: 3158/3158 converted, index/by_year/2008.md, index/by_year/2008.json
-- 2009: 3295/3295 converted, index/by_year/2009.md, index/by_year/2009.json
-- 2010: 3271/3271 converted, index/by_year/2010.md, index/by_year/2010.json
-- 2011: 3423/3423 converted, index/by_year/2011.md, index/by_year/2011.json
-- 2012: 3788/3788 converted, index/by_year/2012.md, index/by_year/2012.json
-- 2013: 4001/4001 converted, index/by_year/2013.md, index/by_year/2013.json
-- 2014: 4110/4110 converted, index/by_year/2014.md, index/by_year/2014.json
-- 2015: 4405/4405 converted, index/by_year/2015.md, index/by_year/2015.json
-- 2016: 4564/4564 converted, index/by_year/2016.md, index/by_year/2016.json
-- 2017: 4548/4548 converted, index/by_year/2017.md, index/by_year/2017.json
-- 2018: 3892/3892 converted, index/by_year/2018.md, index/by_year/2018.json
-- 2019: 3971/3971 converted, index/by_year/2019.md, index/by_year/2019.json
-- 2020: 2415/2415 converted, index/by_year/2020.md, index/by_year/2020.json
-- 2021: 2375/2375 converted, index/by_year/2021.md, index/by_year/2021.json
-- 2022: 2431/2431 converted, index/by_year/2022.md, index/by_year/2022.json
-- 2023: 2510/2510 converted, index/by_year/2023.md, index/by_year/2023.json
-- 2024: 2880/2880 converted, index/by_year/2024.md, index/by_year/2024.json
-- 2025: 3913/3913 converted, index/by_year/2025.md, index/by_year/2025.json
-- 2026: 3360/3360 converted, index/by_year/2026.md, index/by_year/2026.json
+- [1991](index/by_year/1991.md): 0/0 inventoried PDFs (stub year index; JSON shards begin in 1992).
+- [1992](index/by_year/1992.md): 100/100 converted; JSON shard at `index/by_year/1992.json`.
+- [1993](index/by_year/1993.md): 53/53 converted; JSON shard at `index/by_year/1993.json`.
+- [1994](index/by_year/1994.md): 36/36 converted; JSON shard at `index/by_year/1994.json`.
+- [1995](index/by_year/1995.md): 18/18 converted; JSON shard at `index/by_year/1995.json`.
+- [1996](index/by_year/1996.md): 4/4 converted; JSON shard at `index/by_year/1996.json`.
+- [1997](index/by_year/1997.md): 132/132 converted; JSON shard at `index/by_year/1997.json`.
+- [1998](index/by_year/1998.md): 668/668 converted; JSON shard at `index/by_year/1998.json`.
+- [1999](index/by_year/1999.md): 1772/1772 converted; JSON shard at `index/by_year/1999.json`.
+- [2000](index/by_year/2000.md): 2360/2360 converted; JSON shard at `index/by_year/2000.json`.
+- [2001](index/by_year/2001.md): 2136/2136 converted; JSON shard at `index/by_year/2001.json`.
+- [2002](index/by_year/2002.md): 2220/2220 converted; JSON shard at `index/by_year/2002.json`.
+- [2003](index/by_year/2003.md): 2124/2124 converted; JSON shard at `index/by_year/2003.json`.
+- [2004](index/by_year/2004.md): 2154/2154 converted; JSON shard at `index/by_year/2004.json`.
+- [2005](index/by_year/2005.md): 2463/2463 converted; JSON shard at `index/by_year/2005.json`.
+- [2006](index/by_year/2006.md): 2737/2737 converted; JSON shard at `index/by_year/2006.json`.
+- [2007](index/by_year/2007.md): 3081/3081 converted; JSON shard at `index/by_year/2007.json`.
+- [2008](index/by_year/2008.md): 3158/3158 converted; JSON shard at `index/by_year/2008.json`.
+- [2009](index/by_year/2009.md): 3295/3295 converted; JSON shard at `index/by_year/2009.json`.
+- [2010](index/by_year/2010.md): 3271/3271 converted; JSON shard at `index/by_year/2010.json`.
+- [2011](index/by_year/2011.md): 3423/3423 converted; JSON shard at `index/by_year/2011.json`.
+- [2012](index/by_year/2012.md): 3788/3788 converted; JSON shard at `index/by_year/2012.json`.
+- [2013](index/by_year/2013.md): 4001/4001 converted; JSON shard at `index/by_year/2013.json`.
+- [2014](index/by_year/2014.md): 4110/4110 converted; JSON shard at `index/by_year/2014.json`.
+- [2015](index/by_year/2015.md): 4405/4405 converted; JSON shard at `index/by_year/2015.json`.
+- [2016](index/by_year/2016.md): 4564/4564 converted; JSON shard at `index/by_year/2016.json`.
+- [2017](index/by_year/2017.md): 4548/4548 converted; JSON shard at `index/by_year/2017.json`.
+- [2018](index/by_year/2018.md): 3892/3892 converted; JSON shard at `index/by_year/2018.json`.
+- [2019](index/by_year/2019.md): 3971/3971 converted; JSON shard at `index/by_year/2019.json`.
+- [2020](index/by_year/2020.md): 2415/2415 converted; JSON shard at `index/by_year/2020.json`.
+- [2021](index/by_year/2021.md): 2375/2375 converted; JSON shard at `index/by_year/2021.json`.
+- [2022](index/by_year/2022.md): 2431/2431 converted; JSON shard at `index/by_year/2022.json`.
+- [2023](index/by_year/2023.md): 2510/2510 converted; JSON shard at `index/by_year/2023.json`.
+- [2024](index/by_year/2024.md): 2880/2880 converted; JSON shard at `index/by_year/2024.json`.
+- [2025](index/by_year/2025.md): 3913/3913 converted; JSON shard at `index/by_year/2025.json`.
+- [2026](index/by_year/2026.md): 3360/3360 converted; JSON shard at `index/by_year/2026.json`.
+
+## Optional
+
+- [README](README.md): Project overview, quickstart, workflows, and verification invariants.
+- [Architecture Specification](ARCHITECTURE.md): Conversion pipeline stages and index synchronization layout.
+- [Mathematical Kernel Architecture](docs/MATHEMATICAL_KERNEL_ARCHITECTURE.md): Formal specification of MPHF, Elias-Fano, and DAG kernels.
+- [MCP Connection Guide](mcp-guide.md): Remote HTTP (`https://rbi-archive.pages.dev/mcp`) and local stdio (`npx rbi-doc-mcp --local`) setup.
+- [Citation Metadata](CITATION.cff): Standard CFF 1.2.0 bibliographic citation metadata.
+- [Integrity Audit Report](AUDIT.md): Latest 12-gate verification status.

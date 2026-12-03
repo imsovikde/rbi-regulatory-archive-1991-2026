@@ -1,61 +1,41 @@
-# RBI Regulatory Archive 1991-2026 - llms.txt
+# RBI Regulatory Archive 1991-2026
 
-Agent entry point. Every RBI regulatory PDF, 1991-2026, converted to GitHub-Flavored Markdown. PDFs are the source of truth and live on Hugging Face; this repository holds the Markdown and indexes.
+> Agent-first GitHub-Flavored Markdown archive and SHA-256-verified statutory index of 88,368 of 88,368 Reserve Bank of India (RBI) regulatory PDFs (1991-2026, 100.0000% converted).
 
-Total PDFs: 88368. Converted: 88368 (100.0000%).
-Dataset: https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026
+Each PDF from the upstream Hugging Face dataset maps 1:1 to `data/<Category>/<Year>/<exact-stem>.md` with SHA-256 checksums in YAML frontmatter. For hosted and local query tooling, connect to `https://rbi-archive.pages.dev/mcp` or run `npx rbi-doc-mcp --local`.
 
-## Agent Navigation & Triage (Fast <= 3 Tool Calls)
+## Agent Navigation and Triage
 
-- Triage Guide & Statutory Hierarchy: index/agent_router/TRIAGE_GUIDE.md
-- Statutory Answer Engine & Direct Citations: index/agent_router/AEO_REGULATORY_FAQ.md
-- Controlling Master Directions by Regulated Entity: index/agent_router/active_master_directions_by_entity.md and .json
-- Circular Reference Map (e.g. RBI/2025-26/123 -> .md path): index/agent_router/circular_ref_to_path.json
-- Causal Citation & Consequence Graph: index/agent_router/citation_and_consequence_graph.jsonl
-- Schema.org Dataset JSON-LD: seo/schema_org_dataset.jsonld
+- [AI Agent Triage Guide](index/agent_router/TRIAGE_GUIDE.md): Statutory hierarchy across 5 regulatory tiers and lookup protocol in 3 or fewer tool calls.
+- [AEO Statutory Regulatory FAQ](index/agent_router/AEO_REGULATORY_FAQ.md): Standalone question-and-answer guidance on Master Directions, KYC, NBFCs, CICRA, UCBs, and FEMA.
+- [Active Master Directions by Entity (Markdown)](index/agent_router/active_master_directions_by_entity.md): Tier 1 controlling law grouped by Commercial Banks, NBFCs, UCBs, Payment Systems, and FEMA.
+- [Active Master Directions by Entity (JSON)](index/agent_router/active_master_directions_by_entity.json): Machine-readable Master Direction index grouped by entity class.
+- [Circular Reference Map](index/agent_router/circular_ref_to_path.json): Direct mapping from RBI circular reference numbers (`RBI/YYYY-YY/NNN`) to Markdown file paths.
+- [Causal Citation and Consequence Graph](index/agent_router/citation_and_consequence_graph.jsonl): Directed `AMENDS`, `REPEALS`, `CITES`, and `PENALIZES_UNDER` records.
 
-## Indexes
+## Indexes and Machine Catalogs
 
-- Master index: INDEX.md
-- URL lookup shards (256 compact shards, sha256(url)[:2]): index/url_shards/<00..ff>.json
-- URL lookup master: index/url_to_path_map.json
-- Full catalog (one JSON object per document, one shard per year): manifest/catalog/<YYYY>.jsonl
+- [Master Table of Contents](INDEX.md): Category and per-year conversion counts with index links.
+- [Sample URL Lookup Shard (`00.json`)](index/url_shards/00.json): First of 256 shards (`00.json` to `ff.json`) keyed by `sha256(url.lower())[:2]` for O(1) lookup.
+- [URL Lookup Master Map](index/url_to_path_map.json): Combined map from RBI direct URLs and Hugging Face URLs to `data/` Markdown paths.
+- [SHA-256 Conversion Ledger](manifest/sha256_conversion_ledger.csv): Master verification ledger mapping every source PDF hash to its Markdown hash.
+- [Sample Yearly Catalog (`2026.jsonl`)](manifest/catalog/2026.jsonl): Yearly JSONL metadata shards (`manifest/catalog/<YYYY>.jsonl`, `1992` through `2026`).
+- [Schema.org Dataset JSON-LD](seo/schema_org_dataset.jsonld): Structured Dataset metadata for search and answer engines.
 
-## Categories
+## Regulatory Categories
 
-- Master-Directions: 401/401 converted, index/by_category/Master-Directions.md
-- Notifications: 10541/10541 converted, index/by_category/Notifications.md
-- Master-Circulars: 1013/1013 converted, index/by_category/Master-Circulars.md
-- Draft-Notifications-Guidelines: 547/547 converted, index/by_category/Draft-Notifications-Guidelines.md
-- Circulars: 11690/11690 converted, index/by_category/Circulars.md
-- Press-Releases: 64176/64176 converted, index/by_category/Press-Releases.md
+- [Master-Directions](index/by_category/Master-Directions.md): 401/401 converted to Markdown.
+- [Notifications](index/by_category/Notifications.md): 10541/10541 converted to Markdown.
+- [Master-Circulars](index/by_category/Master-Circulars.md): 1013/1013 converted to Markdown.
+- [Draft-Notifications-Guidelines](index/by_category/Draft-Notifications-Guidelines.md): 547/547 converted to Markdown.
+- [Circulars](index/by_category/Circulars.md): 11690/11690 converted to Markdown.
+- [Press-Releases](index/by_category/Press-Releases.md): 64176/64176 converted to Markdown.
 
-## Years
+## Optional
 
-Per-year indexes: index/by_year/<YYYY>.md and index/by_year/<YYYY>.json for 1991 through 2026.
-
-## How to find a document
-
-1. For prevailing law by institution type, consult index/agent_router/active_master_directions_by_entity.md.
-2. For a circular number (e.g. RBI/2024-25/123), consult index/agent_router/circular_ref_to_path.json.
-3. For an RBI or HF URL, compute sha256(url.lower())[:2] and check index/url_shards/<hex>.json.
-4. For category and year, open index/by_year/<YYYY>.md or data/<Folder>/<Year>/INDEX.md.
-5. Converted Markdown lives under data/<Folder>/<Year>/ with the exact PDF stem and a .md extension.
-
-
-<!-- DYNAMIC_STATS_START -->
-### Live Dynamic Archive Statistics
-
-- **Total Regulatory Documents:** 88,368
-- **Temporal Range:** 1992 through 2026
-- **Conversion Progress:** 100.0000% complete
-
-| Category | Document Count | Format |
-| --- | ---: | --- |
-| Press-Releases | 64,176 | GitHub-Flavored Markdown |
-| Circulars | 11,690 | GitHub-Flavored Markdown |
-| Notifications | 10,541 | GitHub-Flavored Markdown |
-| Master-Circulars | 1,013 | GitHub-Flavored Markdown |
-| Draft-Notifications-Guidelines | 547 | GitHub-Flavored Markdown |
-| Master-Directions | 401 | GitHub-Flavored Markdown |
-<!-- DYNAMIC_STATS_END -->
+- [Full Directory Map](llms-full.txt): Complete list of agent routers, category indexes, per-category `llms-*.txt` maps, and yearly indexes (1991-2026).
+- [MCP Connection and Tool Guide](mcp-guide.md): Setup instructions for Claude, Cursor, VS Code, Windsurf, `https://rbi-archive.pages.dev/mcp`, and `npx rbi-doc-mcp --local`.
+- [Architecture Specification](ARCHITECTURE.md): 5-stage PDF-to-Markdown conversion pipeline, self-chaining workflow design, and failure recovery.
+- [Mathematical Kernel Architecture](docs/MATHEMATICAL_KERNEL_ARCHITECTURE.md): Formal specification of MPHF, Elias-Fano, Neumann DAG, Gear CDC, and BM25F kernels.
+- [Citation Metadata](CITATION.cff): Standard CFF 1.2.0 bibliographic record for software and dataset citation.
+- [Upstream Hugging Face PDF Dataset](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026): Byte-identical source PDFs mirrored from Reserve Bank of India publications.

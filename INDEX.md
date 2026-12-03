@@ -84,6 +84,7 @@
 ### Live Dynamic Archive Statistics
 
 - **Total Regulatory Documents:** 88,368
+- **Converted Regulatory Documents:** 88,368
 - **Temporal Range:** 1992 through 2026
 - **Conversion Progress:** 100.0000% complete
 

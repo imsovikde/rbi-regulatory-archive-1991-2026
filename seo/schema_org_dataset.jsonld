@@ -1,16 +1,25 @@
 {
   "@context": "https://schema.org",
-  "@type": [
-    "Dataset",
-    "Legislation"
-  ],
+  "@type": "Dataset",
   "name": "Reserve Bank of India (RBI) Regulatory Archive 1991-2026",
   "alternateName": "RBI Regulatory Markdown Archive",
-  "description": "Agent-first Markdown index for the Reserve Bank of India Regulatory Archive (1991-2026). 88,368/88,368 regulatory PDFs converted to GitHub-Flavored Markdown with SHA-256 verification, statutory graph routing, and llms.txt.",
+  "description": "Agent-first Markdown archive of 88,368 inventoried RBI regulatory PDFs (1992-2026 within the 1991-2026 timeline) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API.",
   "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
-  "sameAs": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
-  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sameAs": [
+    "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
+    "https://rbi-archive.pages.dev/"
+  ],
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "isAccessibleForFree": true,
+  "keywords": [
+    "Reserve Bank of India",
+    "RBI circulars",
+    "Master Directions",
+    "Indian banking law",
+    "llms.txt",
+    "Model Context Protocol",
+    "RAG dataset"
+  ],
   "creator": {
     "@type": "Person",
     "name": "Souvik Dey",
@@ -23,8 +32,10 @@
     "url": "https://github.com/imsovikde"
   },
   "temporalCoverage": "1992-01-01/2026-12-31",
-  "spatialCoverage": "India",
-  "jurisdiction": "Reserve Bank of India",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "India"
+  },
   "inLanguage": [
     "en",
     "hi"
@@ -54,13 +65,21 @@
   "distribution": [
     {
       "@type": "DataDownload",
+      "name": "Master Repository Index (Markdown)",
       "encodingFormat": "text/markdown",
-      "contentUrl": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026"
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/INDEX.md"
     },
     {
       "@type": "DataDownload",
-      "encodingFormat": "application/pdf",
-      "contentUrl": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026"
+      "name": "Full Directory Map for LLMs (llms-full.txt)",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/llms-full.txt"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "SHA-256 Conversion Ledger (CSV)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/main/manifest/sha256_conversion_ledger.csv"
     }
   ]
 }
