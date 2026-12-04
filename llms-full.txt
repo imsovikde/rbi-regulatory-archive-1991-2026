@@ -61,7 +61,7 @@
 - [2023](index/by_year/2023.md): 2510/2510 converted; JSON shard at `index/by_year/2023.json`.
 - [2024](index/by_year/2024.md): 2880/2880 converted; JSON shard at `index/by_year/2024.json`.
 - [2025](index/by_year/2025.md): 3913/3913 converted; JSON shard at `index/by_year/2025.json`.
-- [2026](index/by_year/2026.md): 3360/3360 converted; JSON shard at `index/by_year/2026.json`.
+- [2026](index/by_year/2026.md): 3400/3400 converted; JSON shard at `index/by_year/2026.json`.
 
 ## Optional
 

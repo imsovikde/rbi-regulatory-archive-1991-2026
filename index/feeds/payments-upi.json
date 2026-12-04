@@ -47,6 +47,13 @@
       "category": "Draft-Notifications-Guidelines"
     },
     {
+      "id": "64107",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Draft-Notifications-Guidelines/2026/2026-12-02_Draft-Notification_64107_RBI%20invites%20public%20comments%20on%20the%20Draft%20%E2%80%9CReserve%20Bank%20of%20India%20%28Treatment%20of%20Wilful%20Defaulters%20and%20Large%20Defaulters%29%20Directions%2C%202026%E2%80%9D.pdf",
+      "title": "RBI invites public comments on the Draft “Reserve Bank of India (Treatment of Wilful Defaulters and Large Defaulters) Directions, 2026”",
+      "date_published": "Dec 02, 2026",
+      "category": "Draft-Notifications-Guidelines"
+    },
+    {
       "id": "13275",
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-01-14_Master-Direction_13275_Reserve%20Bank%20of%20India%20%28Non-Bank%20Prepaid%20Payment%20Instruments%20Issuers%20-%20Internal%20Ombudsman%29%20Directions%2C%202026.pdf",
       "title": "Reserve Bank of India (Non-Bank Prepaid Payment Instruments Issuers - Internal Ombudsman) Directions, 2026",
@@ -695,13 +702,6 @@
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2023/2023-06-02_Press-Release_55778_RBI%20invites%20comments%20on%20draft%20Master%20Directions%20on%20Cyber%20Resilience%20and%20Digital%20Payment%20Security%20Controls%20for%20Payment%20System%20Operators.pdf",
       "title": "RBI invites comments on draft Master Directions on Cyber Resilience and Digital Payment Security Controls for Payment System Operators",
       "date_published": "Jun 02, 2023",
-      "category": "Press-Releases"
-    },
-    {
-      "id": "56407",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2023/2023-09-21_Press-Release_56407_Draft%20Master%20Direction%20on%20Treatment%20of%20Wilful%20Defaulters%20and%20Large%20Defaulters.pdf",
-      "title": "Draft Master Direction on Treatment of Wilful Defaulters and Large Defaulters",
-      "date_published": "Sep 21, 2023",
       "category": "Press-Releases"
     }
   ]

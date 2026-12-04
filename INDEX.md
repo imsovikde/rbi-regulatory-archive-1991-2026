@@ -2,19 +2,19 @@
 
 ## Conversion progress
 
-- **Total PDFs:** 88368
-- **Converted to Markdown:** 88368
+- **Total PDFs:** 88408
+- **Converted to Markdown:** 88408
 - **Remaining:** 0
 - **Progress:** [########################################] 100.0000%
 
 | Category | Total | Converted | Progress |
 | --- | ---: | ---: | ---: |
 | Master-Directions | 401 | 401 | 100.0000% |
-| Notifications | 10541 | 10541 | 100.0000% |
+| Notifications | 10545 | 10545 | 100.0000% |
 | Master-Circulars | 1013 | 1013 | 100.0000% |
-| Draft-Notifications-Guidelines | 547 | 547 | 100.0000% |
+| Draft-Notifications-Guidelines | 549 | 549 | 100.0000% |
 | Circulars | 11690 | 11690 | 100.0000% |
-| Press-Releases | 64176 | 64176 | 100.0000% |
+| Press-Releases | 64210 | 64210 | 100.0000% |
 
 ## Agent Navigation & Triage
 
@@ -25,7 +25,7 @@
 - [Causal Citation & Consequence Graph](index/agent_router/citation_and_consequence_graph.jsonl)
 - [URL Lookup Shards (256 Shards)](index/url_shards/)
 - [Yearly Sharded Catalogs](manifest/catalog/)
-- [Schema.org Legislation & Dataset JSON-LD](seo/schema_org_dataset.jsonld)
+- [Schema.org Dataset JSON-LD](seo/schema_org_dataset.jsonld)
 - [XML Sitemap Index](seo/sitemap_index.xml)
 
 ## Categories
@@ -77,23 +77,22 @@
 | 2023 | 2510 | 2510 | [index](index/by_year/2023.md) |
 | 2024 | 2880 | 2880 | [index](index/by_year/2024.md) |
 | 2025 | 3913 | 3913 | [index](index/by_year/2025.md) |
-| 2026 | 3360 | 3360 | [index](index/by_year/2026.md) |
-
+| 2026 | 3400 | 3400 | [index](index/by_year/2026.md) |
 
 <!-- DYNAMIC_STATS_START -->
 ### Live Dynamic Archive Statistics
 
-- **Total Regulatory Documents:** 88,368
-- **Converted Regulatory Documents:** 88,368
+- **Total Regulatory Documents:** 88,408
+- **Converted Regulatory Documents:** 88,408
 - **Temporal Range:** 1992 through 2026
 - **Conversion Progress:** 100.0000% complete
 
 | Category | Document Count | Format |
 | --- | ---: | --- |
-| Press-Releases | 64,176 | GitHub-Flavored Markdown |
+| Press-Releases | 64,210 | GitHub-Flavored Markdown |
 | Circulars | 11,690 | GitHub-Flavored Markdown |
-| Notifications | 10,541 | GitHub-Flavored Markdown |
+| Notifications | 10,545 | GitHub-Flavored Markdown |
 | Master-Circulars | 1,013 | GitHub-Flavored Markdown |
-| Draft-Notifications-Guidelines | 547 | GitHub-Flavored Markdown |
+| Draft-Notifications-Guidelines | 549 | GitHub-Flavored Markdown |
 | Master-Directions | 401 | GitHub-Flavored Markdown |
 <!-- DYNAMIC_STATS_END -->
