@@ -8,11 +8,11 @@ authors:
   alias: imsovikde
   email: imsovikde@gmail.com
 version: 2026.12.0
-date-released: '2026-12-04'
+date-released: '2026-12-07'
 license: Apache-2.0
 repository-code: https://github.com/imsovikde/rbi-regulatory-archive-1991-2026
 url: https://rbi-archive.pages.dev/
-abstract: Agent-first Markdown archive and SHA-256-verified statutory index of 88,408 publicly available Reserve Bank of India (RBI) regulatory PDFs (1992-2026 inventoried inside the 1991-2026 timeline), paired with deterministic URL shards, causal citation graphs, llms.txt navigation, and Model Context Protocol (MCP) endpoints.
+abstract: Agent-first Markdown archive and SHA-256-verified statutory index of 88,437 publicly available Reserve Bank of India (RBI) regulatory PDFs (1992-2026 inventoried inside the 1991-2026 timeline), paired with deterministic URL shards, causal citation graphs, llms.txt navigation, and Model Context Protocol (MCP) endpoints.
 keywords:
 - rbi
 - reserve-bank-of-india

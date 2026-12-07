@@ -8,7 +8,7 @@ This index organizes all Master Directions issued by the Reserve Bank of India i
 - [Commercial Banks (SCBs, SFBs, PBs, RRBs)](#commercial-banks-scbs-sfbs-pbs-rrbs) (148 directions)
 - [Cross-Sectoral, Governance & Consumer Protection](#cross-sectoral-governance-consumer-protection) (30 directions)
 - [Financial Markets, Money Market & Derivatives](#financial-markets-money-market-derivatives) (27 directions)
-- [Foreign Exchange Management (FEMA) & Cross-Border](#foreign-exchange-management-fema-cross-border) (15 directions)
+- [Foreign Exchange Management (FEMA) & Cross-Border](#foreign-exchange-management-fema-cross-border) (16 directions)
 - [Housing Finance Companies (HFCs)](#housing-finance-companies-hfcs) (1 directions)
 - [Non-Banking Financial Companies (NBFCs & ARCs)](#non-banking-financial-companies-nbfcs-arcs) (50 directions)
 - [Payment System Operators (PSOs) & Authorized Payment Entities](#payment-system-operators-psos-authorized-payment-entities) (12 directions)
@@ -301,7 +301,7 @@ Total: 27 Master Directions.
 
 ## Foreign Exchange Management (FEMA) & Cross-Border
 
-Total: 15 Master Directions.
+Total: 16 Master Directions.
 
 | Year | Master Direction Title | Document ID | Markdown | Source PDF |
 | ---: | --- | --- | --- | --- |
@@ -320,6 +320,7 @@ Total: 15 Master Directions.
 | 2025 | Master Direction- Compounding of Contraventions under FEMA, 1999, (Updated as on May 24, 2022) | 10190 | [Markdown](../../data/Master-Directions/2025/2025-04-22_Master-Direction_10190_Master%20Direction-%20Compounding%20of%20Contraventions%20under%20FEMA%2C%201999%2C%20%28Updated%20as%20on%20May%2024%2C%202022%29.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2025/2025-04-22_Master-Direction_10190_Master%20Direction-%20Compounding%20of%20Contraventions%20under%20FEMA%2C%201999%2C%20%28Updated%20as%20on%20May%2024%2C%202022%29.pdf) |
 | 2025 | Master Directions - Compounding of Contraventions under FEMA, 1999, dated April  22, 2025 ( Updated as on October 23, 2026 ) | 12839 | [Markdown](../../data/Master-Directions/2025/2025-04-22_Master-Direction_12839_Master%20Directions%20-%20Compounding%20of%20Contraventions%20under%20FEMA%2C%201999%2C%20dated%20April%2022%2C%202025%20%28%20Updated%20as%20on%20October%2023%2C%202026%20%29.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2025/2025-04-22_Master-Direction_12839_Master%20Directions%20-%20Compounding%20of%20Contraventions%20under%20FEMA%2C%201999%2C%20dated%20April%2022%2C%202025%20%28%20Updated%20as%20on%20October%2023%2C%202026%20%29.pdf) |
 | 2026 | Reserve Bank of India (Commercial Banks - Prudential Norms on Declaration of Dividend and Remittances of Profits) Directions, 2026 | 13319 | [Markdown](../../data/Master-Directions/2026/2026-03-10_Master-Direction_13319_Reserve%20Bank%20of%20India%20%28Commercial%20Banks%20%E2%80%93%20Prudential%20Norms%20on%20Declaration%20of%20Dividend%20and%20Remittances%20of%20Profits%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-03-10_Master-Direction_13319_Reserve%20Bank%20of%20India%20%28Commercial%20Banks%20%E2%80%93%20Prudential%20Norms%20on%20Declaration%20of%20Dividend%20and%20Remittances%20of%20Profits%29%20Directions%2C%202026.pdf) |
+| 2026 | Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026 | 13779 | [Markdown](../../data/Master-Directions/2026/2026-12-04_Master-Direction_13779_Reserve%20Bank%20of%20India%20%28Non-resident%20Investment%20in%20Debt%20Instruments%29%20Directions%2C%202026.md) | [PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-04_Master-Direction_13779_Reserve%20Bank%20of%20India%20%28Non-resident%20Investment%20in%20Debt%20Instruments%29%20Directions%2C%202026.pdf) |
 
 ## Housing Finance Companies (HFCs)
 

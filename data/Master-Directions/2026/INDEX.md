@@ -2,8 +2,8 @@
 
 - **Folder:** `Master-Directions`
 - **Year:** `2026`
-- **Total Documents:** 100
-- **Converted to Markdown:** 100 (100.0000%)
+- **Total Documents:** 101
+- **Converted to Markdown:** 101 (100.0000%)
 - **Navigation:** [Root Index](../../../INDEX.md) | [Category Index](../../../index/by_category/Master-Directions.md) | [Year Index](../../../index/by_year/2026.md)
 
 | Filename | Markdown | Source PDF | Status |
@@ -108,3 +108,4 @@
 | 2026-11-27_Master-Direction_13761_Reserve Bank of India (Cash Withdrawal Transactions through Automated Teller Machines and Point of Sale Terminals) Directions, 2026 | [Markdown](./2026-11-27_Master-Direction_13761_Reserve%20Bank%20of%20India%20%28Cash%20Withdrawal%20Transactions%20through%20Automated%20Teller%20Machines%20and%20Point%20of%20Sale%20Terminals%29%20Directions%2C%202026.md) | [Source PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-27_Master-Direction_13761_Reserve%20Bank%20of%20India%20%28Cash%20Withdrawal%20Transactions%20through%20Automated%20Teller%20Machines%20and%20Point%20of%20Sale%20Terminals%29%20Directions%2C%202026.pdf) | DONE |
 | 2026-11-27_Master-Direction_13762_Reserve Bank of India (White Label ATM Operators) Directions, 2026 | [Markdown](./2026-11-27_Master-Direction_13762_Reserve%20Bank%20of%20India%20%28White%20Label%20ATM%20Operators%29%20Directions%2C%202026.md) | [Source PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-27_Master-Direction_13762_Reserve%20Bank%20of%20India%20%28White%20Label%20ATM%20Operators%29%20Directions%2C%202026.pdf) | DONE |
 | 2026-11-30_Master-Direction_13769_Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026 | [Markdown](./2026-11-30_Master-Direction_13769_Reserve%20Bank%20of%20India%20%28Call%2C%20Notice%20and%20Term%20Money%20Markets%29%20Directions%2C%202026.md) | [Source PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-11-30_Master-Direction_13769_Reserve%20Bank%20of%20India%20%28Call%2C%20Notice%20and%20Term%20Money%20Markets%29%20Directions%2C%202026.pdf) | DONE |
+| 2026-12-04_Master-Direction_13779_Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026 | [Markdown](./2026-12-04_Master-Direction_13779_Reserve%20Bank%20of%20India%20%28Non-resident%20Investment%20in%20Debt%20Instruments%29%20Directions%2C%202026.md) | [Source PDF](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-12-04_Master-Direction_13779_Reserve%20Bank%20of%20India%20%28Non-resident%20Investment%20in%20Debt%20Instruments%29%20Directions%2C%202026.pdf) | DONE |

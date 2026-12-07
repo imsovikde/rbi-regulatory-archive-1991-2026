@@ -1,6 +1,6 @@
 # Regulated Entity Index: Foreign Exchange Management (FEMA) and Cross-Border Capital Flows
 
-This index lists regulatory documents controlling Foreign Exchange Management (FEMA) and Cross-Border Capital Flows (2,753 documents).
+This index lists regulatory documents controlling Foreign Exchange Management (FEMA) and Cross-Border Capital Flows (2,754 documents).
 
 | Year | Category | Headline | Document ID | Markdown |
 | ---: | --- | --- | --- | --- |
@@ -95,6 +95,7 @@ This index lists regulatory documents controlling Foreign Exchange Management (F
 | 2026 | Press-Releases | RBI releases data on ECB / FCCB / RDB for June 2026 | 63293 | [Markdown](../../data/Press-Releases/2026/2026-08-05_Press-Release_63293_RBI%20releases%20data%20on%20ECB%20-%20FCCB%20-%20RDB%20for%20June%202026.md) |
 | 2026 | Press-Releases | RBI releases data on ECB / FCCB / RDB for May 2026 | 63141 | [Markdown](../../data/Press-Releases/2026/2026-07-14_Press-Release_63141_RBI%20releases%20data%20on%20ECB%20-%20FCCB%20-%20RDB%20for%20May%202026.md) |
 | 2026 | Press-Releases | RBI releases data on ECB / FCCB / RDB for November 2025 | 62075 | [Markdown](../../data/Press-Releases/2026/2026-01-21_Press-Release_62075_RBI%20releases%20data%20on%20ECB%20-%20FCCB%20-%20RDB%20for%20November%202025.md) |
+| 2026 | Press-Releases | RBI releases data on ECB / FCCB / RDB for October 2026 | 64139 | [Markdown](../../data/Press-Releases/2026/2026-12-07_Press-Release_64139_RBI%20releases%20data%20on%20ECB%20-%20FCCB%20-%20RDB%20for%20October%202026.md) |
 | 2026 | Press-Releases | RBI releases data on ECB / FCCB / RDB for September 2026 | 63961 | [Markdown](../../data/Press-Releases/2026/2026-11-12_Press-Release_63961_RBI%20releases%20data%20on%20ECB%20-%20FCCB%20-%20RDB%20for%20September%202026.md) |
 | 2026 | Draft-Notifications-Guidelines | RBI releases draft Directions on Foreign Exchange Dealings  of Authorised Persons | 62246 | [Markdown](../../data/Draft-Notifications-Guidelines/2026/2026-02-17_Draft-Notification_62246_RBI%20releases%20draft%20Directions%20on%20Foreign%20Exchange%20Dealings%20of%20Authorised%20Persons.md) |
 | 2026 | Press-Releases | RBI releases draft Directions on Foreign Exchange Dealings  of Authorised Persons | 62246 | [Markdown](../../data/Press-Releases/2026/2026-02-17_Press-Release_62246_RBI%20releases%20draft%20Directions%20on%20Foreign%20Exchange%20Dealings%20of%20Authorised%20Persons.md) |
@@ -503,4 +504,3 @@ This index lists regulatory documents controlling Foreign Exchange Management (F
 | 2021 | Press-Releases | Foreign Exchange Turnover Data: July 12 - July 16, 2021 | 52140 | [Markdown](../../data/Press-Releases/2021/2021-08-30_Press-Release_52140_Foreign%20Exchange%20Turnover%20Data-%20July%2012%20%E2%80%93%20July%2016%2C%202021.md) |
 | 2021 | Press-Releases | Foreign Exchange Turnover Data: June 07 - June 11, 2021 | 51949 | [Markdown](../../data/Press-Releases/2021/2021-07-26_Press-Release_51949_Foreign%20Exchange%20Turnover%20Data-%20June%2007%20%E2%80%93%20June%2011%2C%202021.md) |
 | 2021 | Press-Releases | Foreign Exchange Turnover Data: June 14 - June 18, 2021 | 51950 | [Markdown](../../data/Press-Releases/2021/2021-07-26_Press-Release_51950_Foreign%20Exchange%20Turnover%20Data-%20June%2014%20%E2%80%93%20June%2018%2C%202021.md) |
-| 2021 | Press-Releases | Foreign Exchange Turnover Data: November 01 - November 03, 2021 | 52637 | [Markdown](../../data/Press-Releases/2021/2021-11-29_Press-Release_52637_Foreign%20Exchange%20Turnover%20Data-%20November%2001%20%E2%80%93%20November%2003%2C%202021.md) |

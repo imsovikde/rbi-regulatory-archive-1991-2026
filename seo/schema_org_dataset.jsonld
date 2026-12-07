@@ -3,7 +3,7 @@
   "@type": "Dataset",
   "name": "Reserve Bank of India (RBI) Regulatory Archive 1991-2026",
   "alternateName": "RBI Regulatory Markdown Archive",
-  "description": "Agent-first Markdown archive of 88,408 inventoried RBI regulatory PDFs (1992-2026 within the 1991-2026 timeline) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API.",
+  "description": "Agent-first Markdown archive of 88,437 inventoried RBI regulatory PDFs (1992-2026 within the 1991-2026 timeline) with SHA-256 verification, statutory graph indexes, llms.txt, and MCP API.",
   "url": "https://github.com/imsovikde/rbi-regulatory-archive-1991-2026",
   "sameAs": [
     "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026",
@@ -44,22 +44,22 @@
     {
       "@type": "PropertyValue",
       "name": "total_documents",
-      "value": 88408
+      "value": 88437
     },
     {
       "@type": "PropertyValue",
       "name": "converted_documents",
-      "value": 88408
+      "value": 88437
     },
     {
       "@type": "PropertyValue",
       "name": "census_total",
-      "value": 92272
+      "value": 92301
     },
     {
       "@type": "PropertyValue",
       "name": "direct_rbi_urls",
-      "value": 82000
+      "value": 82029
     }
   ],
   "distribution": [

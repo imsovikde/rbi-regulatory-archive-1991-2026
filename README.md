@@ -16,7 +16,7 @@ RBI Regulatory Archive 1991-2026 is an agent-first GitHub-Flavored Markdown arch
 ```mermaid
 flowchart LR
   RBI["RBI Official Portal\n(rbi.org.in / rbidocs)"] --> Sync["Weekly Crawler & HF Sync\n(rbi_crawler.py)"]
-  HF["Hugging Face Dataset\n(88,408 Untouched PDFs)"] --> Sync
+  HF["Hugging Face Dataset\n(88,437 Untouched PDFs)"] --> Sync
   Sync --> Conv["5-Stage Hybrid Converter\n(AnyDoc + RapidOCR / Tesseract)"]
   Conv --> Data["data/<Category>/<Year>/*.md\n(1:1 Parity + YAML SHA-256)"]
   Data --> Idx["llms.txt, URL Shards,\nCitation DAG & FTS5 Bundle"]
@@ -27,27 +27,27 @@ flowchart LR
 
 The RBI Regulatory Archive converts every publicly downloadable Reserve Bank of India regulatory document from 1991 through 2026 into structured GitHub-Flavored Markdown with deterministic indexes and cryptographic hash verification. Each Markdown file retains 1:1 path parity with the byte-identical upstream PDF on [Hugging Face](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026) and records both `pdf_sha256` and `md_sha256` inside its YAML frontmatter. AI assistants and compliance teams can resolve any circular by official reference number, URL hash shard, regulated entity, or causal citation graph without downloading thousands of PDFs.
 
-- **88,408 RBI PDFs** (1992-2026 inventoried; the archive spans 1991-2026 and 1991 has no inventoried PDFs) converted to Markdown, one `.md` file per PDF, at `data/<Category>/<Year>/<exact PDF stem>.md`, in the exact same folder and year hierarchy as the Hugging Face dataset. File stems are never renamed or truncated.
-- **92,272-entry census**: 88,408 PDFs plus 3,864 BLOCKED entries excluded during portal URL discovery (non-PDF HTML pages or empty links; `manifest/catalog/<YYYY>.jsonl` catalogs only the 88,368 converted documents without fabricating blocked stubs).
+- **88,437 RBI PDFs** (1992-2026 inventoried; the archive spans 1991-2026 and 1991 has no inventoried PDFs) converted to Markdown, one `.md` file per PDF, at `data/<Category>/<Year>/<exact PDF stem>.md`, in the exact same folder and year hierarchy as the Hugging Face dataset. File stems are never renamed or truncated.
+- **92,301-entry census**: 88,437 PDFs plus 3,864 BLOCKED entries excluded during portal URL discovery (non-PDF HTML pages or empty links; `manifest/catalog/<YYYY>.jsonl` catalogs only the 88,368 converted documents without fabricating blocked stubs).
 - Agent-first indexing: [llms.txt](llms.txt), [llms-full.txt](llms-full.txt), [INDEX.md](INDEX.md), per-year and per-category indexes, `index/url_shards/<00..ff>.json`, and [index/url_to_path_map.json](index/url_to_path_map.json) for O(1) lookup from any RBI or Hugging Face URL to its Markdown file.
 - Verified provenance: automated pipeline commits on `main` are authored by Souvik Dey (`imsovikde@gmail.com`) and GPG-signed, while merged pull requests pass repository Ruleset signature checks.
 
 <!-- PROGRESS-START -->
 ## Conversion progress
 
-- **Total PDFs:** 88408
-- **Converted to Markdown:** 88408
+- **Total PDFs:** 88437
+- **Converted to Markdown:** 88437
 - **Remaining:** 0
 - **Progress:** [########################################] 100.0000%
 
 | Category | Total | Converted | Progress |
 | --- | ---: | ---: | ---: |
-| Master-Directions | 401 | 401 | 100.0000% |
-| Notifications | 10545 | 10545 | 100.0000% |
+| Master-Directions | 402 | 402 | 100.0000% |
+| Notifications | 10549 | 10549 | 100.0000% |
 | Master-Circulars | 1013 | 1013 | 100.0000% |
-| Draft-Notifications-Guidelines | 549 | 549 | 100.0000% |
+| Draft-Notifications-Guidelines | 550 | 550 | 100.0000% |
 | Circulars | 11690 | 11690 | 100.0000% |
-| Press-Releases | 64210 | 64210 | 100.0000% |
+| Press-Releases | 64233 | 64233 | 100.0000% |
 <!-- PROGRESS-END -->
 
 ## How does this archive compare to raw RBI PDF scraping?
@@ -107,8 +107,8 @@ Autonomous agents follow the static routing files in `index/agent_router/` and `
 ```text
 README.md, PROGRESS.md, STATE.json, llms.txt, llms-full.txt, INDEX.md, ARCHITECTURE.md, CITATION.cff
 manifest/
-  pdf_final_direct_urls.txt      82,000 direct RBI PDF URLs (canonical endpoint list)
-  hf_88236_inventory.jsonl       88,408-file inventory synced from Hugging Face
+  pdf_final_direct_urls.txt      82,029 direct RBI PDF URLs (canonical endpoint list)
+  hf_88236_inventory.jsonl       88,437-file inventory synced from Hugging Face
   sha256_conversion_ledger.csv   PDF SHA-256, MD SHA-256, engine, pages, status per file
   catalog/<YYYY>.jsonl           Machine-readable metadata catalog for agents, one shard per year
 index/
@@ -133,7 +133,7 @@ tests/                           test_sync_pipeline.py unit suite
 
 | Layer | Component | Canonical link | Role |
 | --- | --- | --- | --- |
-| Upstream archive | RBI Regulatory Archive (HF) | https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026 | Source of truth: 88,408 untouched RBI PDFs |
+| Upstream archive | RBI Regulatory Archive (HF) | https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026 | Source of truth: 88,437 untouched RBI PDFs |
 | Stage 1: PDF repair | Ghostscript | https://github.com/ArtifexSoftware/ghostpdl | Repairs corrupted PDF streams to a temporary buffer before extraction |
 | Stage 1-2: PDF engine | PyMuPDF | https://github.com/pymupdf/PyMuPDF | Page count inspection, fallback text extraction, and 300 DPI page rasterization |
 | Stage 2: native PDF to Markdown | Firecrawl AnyDoc | https://github.com/firecrawl/anydoc | Primary structural converter per page (`ocr='reject'`); raises `NeedsOcrError` on scanned pages |
@@ -168,7 +168,7 @@ Every automated commit on `main` is authored by **Souvik Dey `<imsovikde@gmail.c
 
 ## Web portal, Model Context Protocol (MCP) server, and local CLI
 
-AI agents, code editors (Claude, Cursor, VS Code, Windsurf), legal research pipelines, and developer terminals can query the complete 88,408-document Reserve Bank of India regulatory corpus over the official Streamable HTTP MCP server, the interactive web portal, or the local `npx` CLI:
+AI agents, code editors (Claude, Cursor, VS Code, Windsurf), legal research pipelines, and developer terminals can query the complete 88,437-document Reserve Bank of India regulatory corpus over the official Streamable HTTP MCP server, the interactive web portal, or the local `npx` CLI:
 
 | Surface | Canonical Endpoint / Command | Description |
 | :--- | :--- | :--- |
@@ -184,7 +184,7 @@ Both the hosted Streamable HTTP server (`https://rbi-archive.pages.dev/mcp`) and
 
 | Tool Name | Primary Regulatory Capability |
 | :--- | :--- |
-| `search_rbi_regulations` | Hybrid BM25F (`k1 = 1.2`, `b = 0.75`) and 128-dim semantic search across all 88,408 RBI documents (1991-2026) with category, year, and statute filters |
+| `search_rbi_regulations` | Hybrid BM25F (`k1 = 1.2`, `b = 0.75`) and 128-dim semantic search across all 88,437 RBI documents (1991-2026) with category, year, and statute filters |
 | `fetch_rbi_markdown` | Full-text retrieval of SHA-256-verified GitHub-Flavored Markdown for any RBI Master Direction, Circular, or Notification |
 | `resolve_rbi_doc` | O(1) resolution of official RBI circular reference numbers (`RBI/2024-25/...`, `DOR.No...`, `DBOD.No...`), numeric IDs, or URLs into canonical metadata |
 | `trace_statutory_consequences` | Causal DAG traversal of `SUPERSEDES`, `AMENDS`, `REPEALS`, and `CITES` edges, linked statutory penalties, and compliance turnaround times (TATs) |
@@ -193,7 +193,7 @@ Both the hosted Streamable HTTP server (`https://rbi-archive.pages.dev/mcp`) and
 | `rag_query_rbi_provisions` | Clause-level RAG over Content-Defined Chunked (CDC) statutory provisions with exact section provenance |
 | `rbi_doc_execute_code` | Single-turn sandboxed JavaScript execution (`sdk.search`, `sdk.resolve`, `sdk.checkValidity`, `sdk.traceConsequences`, `sdk.cite`, `sdk.ragQuery`) |
 
-Query the 88,408-document archive through `https://rbi-archive.pages.dev/mcp` (`30 req/min` anonymous, `120 req/min` free registered account) or `npx rbi-doc-mcp --local` with zero remote rate limits.
+Query the 88,437-document archive through `https://rbi-archive.pages.dev/mcp` (`30 req/min` anonymous, `120 req/min` free registered account) or `npx rbi-doc-mcp --local` with zero remote rate limits.
 
 ## Frequently asked questions
 
@@ -217,7 +217,7 @@ Workflows `02_weekly_rbi_hf_github_sync.yml` (Mondays 02:30 UTC) and `02_hf_fall
 
 | Constraint | Current Behavior | Mitigation |
 | :--- | :--- | :--- |
-| Repository size | A full git clone holds 88,408 Markdown documents, sharded catalogs, and precompiled binary indexes | Use sparse checkout, `llms.txt` + `index/url_shards/`, or `npx rbi-doc-mcp --local` on constrained disks |
+| Repository size | A full git clone holds 88,437 Markdown documents, sharded catalogs, and precompiled binary indexes | Use sparse checkout, `llms.txt` + `index/url_shards/`, or `npx rbi-doc-mcp --local` on constrained disks |
 | GitHub 100 MB file limit | Large flat JSON/JSONL files exceed GitHub push thresholds | Catalogs (`manifest/catalog/<YYYY>.jsonl`) and URL maps (`index/url_shards/<00..ff>.json`) remain sharded below 95 MiB |
 | Runner time limit | Continuous conversion jobs cap at 290 minutes (4h 50m) inside GitHub's 6-hour limit | `01_continuous_conversion.yml` checks `STATE.json` and self-chains cleanly if pending work reappears |
 | Hugging Face backfill secret | If `HF_TOKEN` is unset on a runner, Hugging Face backfill logs a warning and skips | GitHub Markdown conversion continues directly from RBI PDFs |
@@ -235,17 +235,17 @@ Workflows `02_weekly_rbi_hf_github_sync.yml` (Mondays 02:30 UTC) and `02_hf_fall
 <!-- DYNAMIC_STATS_START -->
 ### Live Dynamic Archive Statistics
 
-- **Total Regulatory Documents:** 88,408
-- **Converted Regulatory Documents:** 88,408
+- **Total Regulatory Documents:** 88,437
+- **Converted Regulatory Documents:** 88,437
 - **Temporal Range:** 1992 through 2026
 - **Conversion Progress:** 100.0000% complete
 
 | Category | Document Count | Format |
 | --- | ---: | --- |
-| Press-Releases | 64,210 | GitHub-Flavored Markdown |
+| Press-Releases | 64,233 | GitHub-Flavored Markdown |
 | Circulars | 11,690 | GitHub-Flavored Markdown |
-| Notifications | 10,545 | GitHub-Flavored Markdown |
+| Notifications | 10,549 | GitHub-Flavored Markdown |
 | Master-Circulars | 1,013 | GitHub-Flavored Markdown |
-| Draft-Notifications-Guidelines | 549 | GitHub-Flavored Markdown |
-| Master-Directions | 401 | GitHub-Flavored Markdown |
+| Draft-Notifications-Guidelines | 550 | GitHub-Flavored Markdown |
+| Master-Directions | 402 | GitHub-Flavored Markdown |
 <!-- DYNAMIC_STATS_END -->
