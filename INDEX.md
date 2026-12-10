@@ -2,19 +2,19 @@
 
 ## Conversion progress
 
-- **Total PDFs:** 88437
-- **Converted to Markdown:** 88437
+- **Total PDFs:** 88478
+- **Converted to Markdown:** 88478
 - **Remaining:** 0
 - **Progress:** [########################################] 100.0000%
 
 | Category | Total | Converted | Progress |
 | --- | ---: | ---: | ---: |
 | Master-Directions | 402 | 402 | 100.0000% |
-| Notifications | 10549 | 10549 | 100.0000% |
+| Notifications | 10555 | 10555 | 100.0000% |
 | Master-Circulars | 1013 | 1013 | 100.0000% |
-| Draft-Notifications-Guidelines | 550 | 550 | 100.0000% |
+| Draft-Notifications-Guidelines | 552 | 552 | 100.0000% |
 | Circulars | 11690 | 11690 | 100.0000% |
-| Press-Releases | 64233 | 64233 | 100.0000% |
+| Press-Releases | 64266 | 64266 | 100.0000% |
 
 ## Agent Navigation & Triage
 
@@ -77,22 +77,22 @@
 | 2023 | 2510 | 2510 | [index](index/by_year/2023.md) |
 | 2024 | 2880 | 2880 | [index](index/by_year/2024.md) |
 | 2025 | 3913 | 3913 | [index](index/by_year/2025.md) |
-| 2026 | 3429 | 3429 | [index](index/by_year/2026.md) |
+| 2026 | 3470 | 3470 | [index](index/by_year/2026.md) |
 
 <!-- DYNAMIC_STATS_START -->
 ### Live Dynamic Archive Statistics
 
-- **Total Regulatory Documents:** 88,437
-- **Converted Regulatory Documents:** 88,437
+- **Total Regulatory Documents:** 88,478
+- **Converted Regulatory Documents:** 88,478
 - **Temporal Range:** 1992 through 2026
 - **Conversion Progress:** 100.0000% complete
 
 | Category | Document Count | Format |
 | --- | ---: | --- |
-| Press-Releases | 64,233 | GitHub-Flavored Markdown |
+| Press-Releases | 64,266 | GitHub-Flavored Markdown |
 | Circulars | 11,690 | GitHub-Flavored Markdown |
-| Notifications | 10,549 | GitHub-Flavored Markdown |
+| Notifications | 10,555 | GitHub-Flavored Markdown |
 | Master-Circulars | 1,013 | GitHub-Flavored Markdown |
-| Draft-Notifications-Guidelines | 550 | GitHub-Flavored Markdown |
+| Draft-Notifications-Guidelines | 552 | GitHub-Flavored Markdown |
 | Master-Directions | 402 | GitHub-Flavored Markdown |
 <!-- DYNAMIC_STATS_END -->

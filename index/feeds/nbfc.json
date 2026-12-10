@@ -355,6 +355,13 @@
       "category": "Draft-Notifications-Guidelines"
     },
     {
+      "id": "64171",
+      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Draft-Notifications-Guidelines/2026/2026-12-10_Draft-Notification_64171_Reserve%20Bank%20invites%20public%20comments%20on%20the%20draft%20%E2%80%9CReserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20%E2%80%93%20Acquisition%20of%20Shareholding%20or%20C.pdf",
+      "title": "Reserve Bank invites public comments on the draft “Reserve Bank of India (Non-Banking Financial Companies – Acquisition of Shareholding or Control) Amendment Directions, 2026”",
+      "date_published": "Dec 10, 2026",
+      "category": "Draft-Notifications-Guidelines"
+    },
+    {
       "id": "13274",
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Master-Directions/2026/2026-01-14_Master-Direction_13274_Reserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20-%20Internal%20Ombudsman%29%20Directions%2C%202026.pdf",
       "title": "Reserve Bank of India (Non-Banking Financial Companies - Internal Ombudsman) Directions, 2026",
@@ -694,13 +701,6 @@
       "id": "13589",
       "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-07-31_Notification_13589_Reserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20-%20Internal%20Audit%20Function%29%20Directions%2C%202026.pdf",
       "title": "Reserve Bank of India (Non-Banking Financial Companies - Internal Audit Function) Directions, 2026",
-      "date_published": "Jul 31, 2026",
-      "category": "Notifications"
-    },
-    {
-      "id": "13590",
-      "url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-07-31_Notification_13590_Reserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20%E2%80%93%20Fraud%20Risk%20Management%29%20Directions%2C%202026.pdf",
-      "title": "Reserve Bank of India (Non-Banking Financial Companies – Fraud Risk Management) Directions, 2026",
       "date_published": "Jul 31, 2026",
       "category": "Notifications"
     }

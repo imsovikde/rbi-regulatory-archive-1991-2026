@@ -1,6 +1,6 @@
 # RBI Regulatory Archive 1991-2026
 
-> Agent-first GitHub-Flavored Markdown archive and SHA-256-verified statutory index of 88,437 of 88,437 Reserve Bank of India (RBI) regulatory PDFs (1991-2026, 100.0000% converted).
+> Agent-first GitHub-Flavored Markdown archive and SHA-256-verified statutory index of 88,478 of 88,478 Reserve Bank of India (RBI) regulatory PDFs (1991-2026, 100.0000% converted).
 
 Each PDF from the upstream Hugging Face dataset maps 1:1 to `data/<Category>/<Year>/<exact-stem>.md` with SHA-256 checksums in YAML frontmatter. For hosted and local query tooling, connect to `https://rbi-archive.pages.dev/mcp` or run `npx rbi-doc-mcp --local`.
 
@@ -25,11 +25,11 @@ Each PDF from the upstream Hugging Face dataset maps 1:1 to `data/<Category>/<Ye
 ## Regulatory Categories
 
 - [Master-Directions](index/by_category/Master-Directions.md): 402/402 converted to Markdown.
-- [Notifications](index/by_category/Notifications.md): 10549/10549 converted to Markdown.
+- [Notifications](index/by_category/Notifications.md): 10555/10555 converted to Markdown.
 - [Master-Circulars](index/by_category/Master-Circulars.md): 1013/1013 converted to Markdown.
-- [Draft-Notifications-Guidelines](index/by_category/Draft-Notifications-Guidelines.md): 550/550 converted to Markdown.
+- [Draft-Notifications-Guidelines](index/by_category/Draft-Notifications-Guidelines.md): 552/552 converted to Markdown.
 - [Circulars](index/by_category/Circulars.md): 11690/11690 converted to Markdown.
-- [Press-Releases](index/by_category/Press-Releases.md): 64233/64233 converted to Markdown.
+- [Press-Releases](index/by_category/Press-Releases.md): 64266/64266 converted to Markdown.
 
 ## Optional
 

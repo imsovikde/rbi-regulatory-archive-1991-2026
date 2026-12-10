@@ -29184,17 +29184,17 @@
   },
   "13780": {
     "document_id": "13780",
-    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2005/2005-10-24_Press-Release_13780_Liquidity%20Adjustment%20Facility-%20Auction%20Results.pdf",
-    "md_path": "data/Press-Releases/2005/2005-10-24_Press-Release_13780_Liquidity Adjustment Facility- Auction Results.md",
-    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/66895.pdf",
-    "year": 2005
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-12-08_Notification_13780_Foreign%20Exchange%20Management%20%28Debt%20Instruments%29%20%28Fifth%20Amendment%29%20Regulations%2C%202026.pdf",
+    "md_path": "data/Notifications/2026/2026-12-08_Notification_13780_Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/FEMA39650812202634A163EDD7A049878618D09B497B08CD.PDF",
+    "year": 2026
   },
   "13781": {
     "document_id": "13781",
-    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2005/2005-10-24_Press-Release_13781_RBI%20Reference%20Rate%20for%20US%20%24%20and%20Euro.pdf",
-    "md_path": "data/Press-Releases/2005/2005-10-24_Press-Release_13781_RBI Reference Rate for US $ and Euro.md",
-    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/66896.pdf",
-    "year": 2005
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-12-10_Notification_13781_Re-organisation%20of%20districts%20in%20the%20NCT%20of%20Delhi%20-%20Lead%20Bank%20responsibility%20-%20North%20East%20district.pdf",
+    "md_path": "data/Notifications/2026/2026-12-10_Notification_13781_Re-organisation of districts in the NCT of Delhi - Lead Bank responsibility - North East district.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTI326F7421856E9ED4B54BE64EC3EF035F535.PDF",
+    "year": 2026
   },
   "13782": {
     "document_id": "13782",
@@ -29205,24 +29205,24 @@
   },
   "13783": {
     "document_id": "13783",
-    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2005/2005-10-25_Press-Release_13783_Money%20Market%20Operations%20as%20on%20October%2024%2C%202005.pdf",
-    "md_path": "data/Press-Releases/2005/2005-10-25_Press-Release_13783_Money Market Operations as on October 24, 2005.md",
-    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/66898.pdf",
-    "year": 2005
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-12-10_Notification_13783_Reserve%20Bank%20of%20India%20%28Rural%20Co-operative%20Banks%20-%20Concentration%20Risk%20Management%29%20Directions%2C%202026.pdf",
+    "md_path": "data/Notifications/2026/2026-12-10_Notification_13783_Reserve Bank of India (Rural Co-operative Banks - Concentration Risk Management) Directions, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT328BCA4858C4147498DB4EB9DDBEADC61EE.PDF",
+    "year": 2026
   },
   "13784": {
     "document_id": "13784",
-    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2005/2005-10-25_Press-Release_13784_RBI%20Governor%20announces%20Mid-term%20Review%20of%20Annual%20Policy%20Statement%20for%20the%20year%202005-06.pdf",
-    "md_path": "data/Press-Releases/2005/2005-10-25_Press-Release_13784_RBI Governor announces Mid-term Review of Annual Policy Statement for the year 2005-06.md",
-    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/66903.pdf",
-    "year": 2005
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-12-10_Notification_13784_Reserve%20Bank%20of%20India%20%28Rural%20Co-operative%20Banks%20%E2%80%93%20Credit%20Facilities%29%20%E2%80%93%20Amendment%20Directions%2C%202026.pdf",
+    "md_path": "data/Notifications/2026/2026-12-10_Notification_13784_Reserve Bank of India (Rural Co-operative Banks \u2013 Credit Facilities) \u2013 Amendment Directions, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT329E1015F4D342F43D09C7E4F795F90AFDC.PDF",
+    "year": 2026
   },
   "13785": {
     "document_id": "13785",
-    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2005/2005-10-25_Press-Release_13785_Liquidity%20Adjustment%20Facility-%20Auction%20Results.pdf",
-    "md_path": "data/Press-Releases/2005/2005-10-25_Press-Release_13785_Liquidity Adjustment Facility- Auction Results.md",
-    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/66908.pdf",
-    "year": 2005
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2026/2026-12-10_Notification_13785_Reserve%20Bank%20of%20India%20%28Rural%20Co-operative%20Banks%20%E2%80%93%20Concentration%20Risk%20Management%29%20Repeal%20Directions%2C%202026.pdf",
+    "md_path": "data/Notifications/2026/2026-12-10_Notification_13785_Reserve Bank of India (Rural Co-operative Banks \u2013 Concentration Risk Management) Repeal Directions, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT33054781AB2DA364A8198E16206650AB4B6.PDF",
+    "year": 2026
   },
   "13786": {
     "document_id": "13786",
@@ -416352,12 +416352,152 @@
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/CCN160511F.PDF",
     "year": 2011
   },
+  "64140": {
+    "document_id": "64140",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-07_Press-Release_64140_RBI%20imposes%20monetary%20penalty%20on%20Hardoi%20District%20Co-operative%20Bank%20Ltd.%2C%20Hardoi%2C%20Uttar%20Pradesh.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-07_Press-Release_64140_RBI imposes monetary penalty on Hardoi District Co-operative Bank Ltd., Hardoi, Uttar Pradesh.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1663CE52F0B0A4534836B2778392DA54F7CA.PDF",
+    "year": 2026
+  },
+  "64141": {
+    "document_id": "64141",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-07_Press-Release_64141_Auction%20of%20Government%20of%20India%20Dated%20Security.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-07_Press-Release_64141_Auction of Government of India Dated Security.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16622751171C4AB5400396DE4D4873941260.PDF",
+    "year": 2026
+  },
+  "64142": {
+    "document_id": "64142",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-07_Press-Release_64142_RBI%20imposes%20monetary%20penalty%20on%20The%20Karnatak%20Central%20Co-operative%20Bank%20Ltd.%2C%20Dharwad%2C%20Karnataka.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-07_Press-Release_64142_RBI imposes monetary penalty on The Karnatak Central Co-operative Bank Ltd., Dharwad, Karnataka.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1664D8362D528F10482582DA18B6BE48C866.PDF",
+    "year": 2026
+  },
+  "64143": {
+    "document_id": "64143",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-07_Press-Release_64143_Reserve%20Bank%20of%20India%20imposes%20monetary%20penalty%20on%20Himachal%20Pradesh%20Grameen%20Bank%2C%20Mandi.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-07_Press-Release_64143_Reserve Bank of India imposes monetary penalty on Himachal Pradesh Grameen Bank, Mandi.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1662EFF76A182BFC4B85865D204E1ADF0CC8.PDF",
+    "year": 2026
+  },
+  "64144": {
+    "document_id": "64144",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-07_Press-Release_64144_Premature%20redemption%20under%20Sovereign%20Gold%20Bond%20%28SGB%29%20Scheme%20-%20Redemption%20Price%20for%20premature%20redemption%20of%20SGB%202021-22%20Series%20III%20due%20on%20Dec.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-07_Press-Release_64144_Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series III due on Dec.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1665BF9931125945479ABBAD45167C8310B9.PDF",
+    "year": 2026
+  },
+  "64145": {
+    "document_id": "64145",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-07_Press-Release_64145_RBI%20to%20conduct%2014-day%20Variable%20Rate%20Repo%20%28VRR%29%20auction%20under%20LAF%20on%20December%2008%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-07_Press-Release_64145_RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 08, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1667EECEB2C0DF1C47A8835EFC320DF63EF0.PDF",
+    "year": 2026
+  },
+  "64146": {
+    "document_id": "64146",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-08_Press-Release_64146_Money%20Market%20Operations%20as%20on%20December%2007%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-08_Press-Release_64146_Money Market Operations as on December 07, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1668MMO7A8697C37E8A41B9AF7E275EE570971C.PDF",
+    "year": 2026
+  },
+  "64147": {
+    "document_id": "64147",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-08_Press-Release_64147_Result%20of%20the%2014-day%20Variable%20Rate%20Repo%20%28VRR%29%20auction%20held%20on%20December%2008%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-08_Press-Release_64147_Result of the 14-day Variable Rate Repo (VRR) auction held on December 08, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1669654524D8F68140D1B2E4E056C384B928.PDF",
+    "year": 2026
+  },
+  "64148": {
+    "document_id": "64148",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-08_Press-Release_64148_Result%20of%20Yield-Price%20Based%20Auction%20of%20State%20Government%20Securities.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-08_Press-Release_64148_Result of Yield-Price Based Auction of State Government Securities.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1670487E602ECAAB43F48473AC16A94A19B0.PDF",
+    "year": 2026
+  },
+  "64149": {
+    "document_id": "64149",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-08_Press-Release_64149_Directions%20under%20Section%2035A%20read%20with%20Section%2056%20of%20the%20Banking%20Regulation%20Act%2C%201949%20%E2%80%93%20Mogaveera%20Co-operative%20Bank%20Ltd.%2C%20Bombay%20%E2%80%93%20Extension.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-08_Press-Release_64149_Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 \u2013 Mogaveera Co-operative Bank Ltd., Bombay \u2013 Extension.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16718732ACC95ADF498DAE9DC4E1169700A5.PDF",
+    "year": 2026
+  },
   "6415": {
     "document_id": "RBI 2010-2011/529 DBOD.No.BP.BC. 94/21.04.048/2011-12",
     "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Circulars/2011/2011-05-18_Circular_RBI%202010-2011-529%20DBOD.No.BP.BC.%2094-21.04.048-2011-12_Enhancement%20of%20Rates%20of%20Provisioning%20for%20Non-Performing%20Assets%20and%20Restructured%20Advances.pdf",
     "md_path": "data/Circulars/2011/2011-05-18_Circular_RBI 2010-2011-529 DBOD.No.BP.BC. 94-21.04.048-2011-12_Enhancement of Rates of Provisioning for Non-Performing Assets and Restructured Advances.md",
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/ENP180511F.PDF",
     "year": 2011
+  },
+  "64150": {
+    "document_id": "64150",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Draft-Notifications-Guidelines/2026/2026-12-08_Draft-Notification_64150_RBI%20issues%20Draft%20Amendment%20Directions%20for%20%E2%80%98Disclosure%20of%20Interest%20Rates%20on%20Loans%20by%20Regulated%20Entities%E2%80%99.pdf",
+    "md_path": "data/Draft-Notifications-Guidelines/2026/2026-12-08_Draft-Notification_64150_RBI issues Draft Amendment Directions for \u2018Disclosure of Interest Rates on Loans by Regulated Entities\u2019.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1672C7DA824318404FC2AF93D5491E7125C0.PDF",
+    "year": 2026
+  },
+  "64151": {
+    "document_id": "64151",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-08_Press-Release_64151_State%20Government%20Securities%20-%20Full%20Auction%20Result.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-08_Press-Release_64151_State Government Securities - Full Auction Result.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1673F894C1D26A38463482E69F2B2975FA61.PDF",
+    "year": 2026
+  },
+  "64152": {
+    "document_id": "64152",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64152_Money%20Market%20Operations%20as%20on%20December%2008%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64152_Money Market Operations as on December 08, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1674MMO3CF524D250034DD6A62105C50DCE0C01.PDF",
+    "year": 2026
+  },
+  "64153": {
+    "document_id": "64153",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64153_Directions%20under%20Section%2035A%20read%20with%20Section%2056%20of%20the%20Banking%20Regulation%20Act%2C%201949%20%E2%80%93%20The%20Gujarat%20Rajya%20Karmachari%20Co-op.%20Bank%20Ltd.%2C%20Ahmed.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64153_Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 \u2013 The Gujarat Rajya Karmachari Co-op. Bank Ltd., Ahmed.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1675EEA06862BE184871A291A69462FF2B73.PDF",
+    "year": 2026
+  },
+  "64154": {
+    "document_id": "64154",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64154_Report%20of%20the%20Expert%20Committee%20on%20Quantum%20Secure%20and%20Adaptive%20Financial%20Ecosystem%20%28Q-SAFE%29%20on%20Quantum%20Technology.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64154_Report of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) on Quantum Technology.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16761BB68E1B1D2D46CB9BBA06B2364813B8.PDF",
+    "year": 2026
+  },
+  "64155": {
+    "document_id": "64155",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64155_91-Day%2C%20182-Day%20and%20364-Day%20T-Bill%20Auction%20Result-%20Cut-off.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64155_91-Day, 182-Day and 364-Day T-Bill Auction Result- Cut-off.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16777D950B82DF1C489C8409A2645227CE8F.PDF",
+    "year": 2026
+  },
+  "64156": {
+    "document_id": "64156",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64156_Treasury%20Bills-%20Full%20Auction%20Result.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64156_Treasury Bills- Full Auction Result.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16786AFAFBBBCBC34FA2A3CA1121E9F34103.PDF",
+    "year": 2026
+  },
+  "64157": {
+    "document_id": "64157",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64157_Reserve%20Money%20and%20Money%20Supply%20for%20the%20fortnight%20ended%20on%20November%2030%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64157_Reserve Money and Money Supply for the fortnight ended on November 30, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR167986FF891523614C7FA55B2913FFBA7010.PDF",
+    "year": 2026
+  },
+  "64158": {
+    "document_id": "64158",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64158_Directions%20under%20Section%2035A%20read%20with%20Section%2056%20of%20the%20Banking%20Regulation%20Act%2C%201949%20%E2%80%93%20Kanaka%20Pattana%20Sahakara%20Bank%20Niyamita%2C%20Davangere%20-%20E.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64158_Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 \u2013 Kanaka Pattana Sahakara Bank Niyamita, Davangere - E.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16802BB3D233BC4842038405DE9F759037DA.PDF",
+    "year": 2026
+  },
+  "64159": {
+    "document_id": "64159",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64159_Directions%20under%20Section%2035A%20read%20with%20Section%2056%20of%20the%20Banking%20Regulation%20Act%2C%201949%20%E2%80%93%20Amanath%20Co-operative%20Bank%20Ltd.%2C%20Bangalore%20-%20Extensio.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64159_Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 \u2013 Amanath Co-operative Bank Ltd., Bangalore - Extensio.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR168193408C9C66284F098310E4EB562FCDA4.PDF",
+    "year": 2026
   },
   "6416": {
     "document_id": "RPCD.CO.RRB.BC.No.72/03.05.33/2010-11",
@@ -416366,12 +416506,117 @@
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/RB72190511EF.PDF",
     "year": 2011
   },
+  "64160": {
+    "document_id": "64160",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64160_Directions%20under%20Section%2035A%20read%20with%20Section%2056%20of%20the%20Banking%20Regulation%20Act%2C%201949%20%E2%80%93%20The%20U.P%20Civil%20Secretariat%20Primary%20Co-operative%20Bank.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64160_Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 \u2013 The U.P Civil Secretariat Primary Co-operative Bank.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1682EED758927ECE4F33B49D7674AFEE0BC2.PDF",
+    "year": 2026
+  },
+  "64161": {
+    "document_id": "64161",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64161_Premature%20redemption%20under%20Sovereign%20Gold%20Bond%20%28SGB%29%20Scheme%20-%20Redemption%20Price%20for%20premature%20redemption%20of%20SGB%202019-20%20Series%20VII%20due%20on%20Dec.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64161_Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on Dec.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16831AFE6EE108CD42E4A736FC066CC07C9E.PDF",
+    "year": 2026
+  },
+  "64162": {
+    "document_id": "64162",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-09_Press-Release_64162_Second%20Meeting%20of%20Payments%20Regulatory%20Board.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-09_Press-Release_64162_Second Meeting of Payments Regulatory Board.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1684A221C68AACC24633800FA7E74FF5F37A.PDF",
+    "year": 2026
+  },
+  "64163": {
+    "document_id": "64163",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64163_Money%20Market%20Operations%20as%20on%20December%2009%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64163_Money Market Operations as on December 09, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1685MMO10DDC3AC2275479990876C90B1FE6055.PDF",
+    "year": 2026
+  },
+  "64164": {
+    "document_id": "64164",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64164_Underwriting%20Auction%20for%20sale%20of%20Government%20Security%20for%20%E2%82%B934%2C000%20crore%20on%20December%2011%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64164_Underwriting Auction for sale of Government Security for \u20b934,000 crore on December 11, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1686C4F2C4097EF04381A5CEB417B9D19734.PDF",
+    "year": 2026
+  },
+  "64165": {
+    "document_id": "64165",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64165_Foreign%20Exchange%20Turnover%20Data-%20November%2002%2C%202026%20%E2%80%93%20November%2006%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64165_Foreign Exchange Turnover Data- November 02, 2026 \u2013 November 06, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR168798C31DACF1F149A1BEEE94D57716AD08.PDF",
+    "year": 2026
+  },
+  "64166": {
+    "document_id": "64166",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64166_Foreign%20Exchange%20Turnover%20Data-%20November%2009%2C%202026%20%E2%80%93%20November%2013%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64166_Foreign Exchange Turnover Data- November 09, 2026 \u2013 November 13, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16880318468834CD4FA3ACF14D7C713C5A18.PDF",
+    "year": 2026
+  },
+  "64167": {
+    "document_id": "64167",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64167_Foreign%20Exchange%20Turnover%20Data-%20November%2016%2C%202026%20%E2%80%93%20November%2020%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64167_Foreign Exchange Turnover Data- November 16, 2026 \u2013 November 20, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1689465872FF2BE5415DB458904579136D4B.PDF",
+    "year": 2026
+  },
+  "64168": {
+    "document_id": "64168",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64168_Foreign%20Exchange%20Turnover%20Data-%20November%2023%2C%202026%20%E2%80%93%20November%2027%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64168_Foreign Exchange Turnover Data- November 23, 2026 \u2013 November 27, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1690D877BC164D5A46C79967DF6972218F8F.PDF",
+    "year": 2026
+  },
+  "64169": {
+    "document_id": "64169",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64169_Alteration%20in%20the%20name%20of%20%E2%80%9CJSC%20VTB%20Bank%E2%80%9D%20to%20%E2%80%9CVTB%20Bank%20%28Public%20Joint-Stock%20Company%29%E2%80%9D%20in%20the%20Second%20Schedule%20to%20the%20Reserve%20Bank%20of%20India%20Act%2C.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64169_Alteration in the name of \u201cJSC VTB Bank\u201d to \u201cVTB Bank (Public Joint-Stock Company)\u201d in the Second Schedule to the Reserve Bank of India Act,.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1691BBFF8C98CEA646B4B2B1567DD48B34EA.PDF",
+    "year": 2026
+  },
   "6417": {
     "document_id": "6417",
     "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Notifications/2011/2011-05-20_Notification_6417_Increase%20in%20Housing%20Loan%20Limit%20under%20Priority%20Sector.pdf",
     "md_path": "data/Notifications/2011/2011-05-20_Notification_6417_Increase in Housing Loan Limit under Priority Sector.md",
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/RRBBC71D160511.pdf",
     "year": 2011
+  },
+  "64170": {
+    "document_id": "64170",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64170_Guidance%20on%20Responsible%20Adoption%20of%20Artificial%20Intelligence%20%28RAAI%20Guidance%29%20in%20the%20Financial%20Sector%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64170_Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16920A7F412D465C433A97C1B1B5F36C1DAA.PDF",
+    "year": 2026
+  },
+  "64171": {
+    "document_id": "64171",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Draft-Notifications-Guidelines/2026/2026-12-10_Draft-Notification_64171_Reserve%20Bank%20invites%20public%20comments%20on%20the%20draft%20%E2%80%9CReserve%20Bank%20of%20India%20%28Non-Banking%20Financial%20Companies%20%E2%80%93%20Acquisition%20of%20Shareholding%20or%20C.pdf",
+    "md_path": "data/Draft-Notifications-Guidelines/2026/2026-12-10_Draft-Notification_64171_Reserve Bank invites public comments on the draft \u201cReserve Bank of India (Non-Banking Financial Companies \u2013 Acquisition of Shareholding or C.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1693E58AC2B06D5E4CAEB7148F7D0F480731.PDF",
+    "year": 2026
+  },
+  "64172": {
+    "document_id": "64172",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64172_Developments%20in%20India%E2%80%99s%20Balance%20of%20Payments%20for%20the%20Month%20of%20October%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64172_Developments in India\u2019s Balance of Payments for the Month of October 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR169417A03A1A2EC44B899744C420536A7E39.PDF",
+    "year": 2026
+  },
+  "64173": {
+    "document_id": "64173",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64173_Final%20Directions%20on%20Concentration%20Norms%20of%20RCBs.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64173_Final Directions on Concentration Norms of RCBs.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1695F9CDC7B5414F49399B3C62FEBA014021.PDF",
+    "year": 2026
+  },
+  "64174": {
+    "document_id": "64174",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-10_Press-Release_64174_Premature%20redemption%20under%20Sovereign%20Gold%20Bond%20%28SGB%29%20Scheme%20-%20Redemption%20Price%20for%20premature%20redemption%20of%20SGB%202019-20%20Series%20I%20due%20on%20Decem.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-10_Press-Release_64174_Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series I due on Decem.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1696C8A70218F1B74ED7876CCF2AED13F1E4.PDF",
+    "year": 2026
   },
   "6418": {
     "document_id": "RBI/2010-2011/531 A.P. (DIR Series) Circular No. 61",
