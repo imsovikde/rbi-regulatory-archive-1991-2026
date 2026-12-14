@@ -416618,6 +416618,41 @@
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1696C8A70218F1B74ED7876CCF2AED13F1E4.PDF",
     "year": 2026
   },
+  "64175": {
+    "document_id": "64175",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64175_Money%20Market%20Operations%20as%20on%20December%2010%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64175_Money Market Operations as on December 10, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1697MMO2F48CA09615B45199813AEC734A960D1.PDF",
+    "year": 2026
+  },
+  "64176": {
+    "document_id": "64176",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64176_Result%20of%20Underwriting%20Auction%20conducted%20on%20December%2011%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64176_Result of Underwriting Auction conducted on December 11, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16984C7D152FC83B4618B101097BCEA6B743.PDF",
+    "year": 2026
+  },
+  "64177": {
+    "document_id": "64177",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64177_Directions%20under%20Section%2035A%20read%20with%20Section%2056%20of%20the%20Banking%20Regulation%20Act%2C%201949%20%E2%80%93%20Loknete%20R.D.%20%28Appa%29%20Kshirsagar%20Sahakari%20Bank%20Ltd.%2C%20N.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64177_Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 \u2013 Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., N.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1699B47509D578D74BD6A9B2921E3AB4412E.PDF",
+    "year": 2026
+  },
+  "64178": {
+    "document_id": "64178",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64178_Government%20Stock%20-%20Auction%20Results-%20Cut-off.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64178_Government Stock - Auction Results- Cut-off.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR17002426A1E9171F4F6081204CCBE3474AFF.PDF",
+    "year": 2026
+  },
+  "64179": {
+    "document_id": "64179",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64179_Government%20Stock%20-%20Full%20Auction%20Results.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64179_Government Stock - Full Auction Results.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1701005D5BB83F4242428EC143AEEF3953C0.PDF",
+    "year": 2026
+  },
   "6418": {
     "document_id": "RBI/2010-2011/531 A.P. (DIR Series) Circular No. 61",
     "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Circulars/2011/2011-05-19_Circular_RBI-2010-2011-531%20A.P.%20%28DIR%20Series%29%20Circular%20No.%2061_Know%20Your%20Customer%20%28KYC%29%20norms-Anti-Money%20Laundering%20%28AML%29%20standards-Combating%20the%20Financing%20of%20Terrorism%20%28CFT%29-Obligation%20o.pdf",
@@ -416625,12 +416660,117 @@
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/CAPDIR610611.PDF",
     "year": 2011
   },
+  "64180": {
+    "document_id": "64180",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64180_Reserve%20Bank%20of%20India%20%E2%80%93%20Bulletin%20Weekly%20Statistical%20Supplement%20%E2%80%93%20Extract.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64180_Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1702WSSCC63F45FEE83431B9A2DA750E9460F28.PDF",
+    "year": 2026
+  },
+  "64181": {
+    "document_id": "64181",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64181_Reserve%20Bank%20of%20India%20imposes%20monetary%20penalty%20on%20Consolidated%20Finvest%20and%20Holdings%20Limited.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64181_Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1706750F898FFA904B0AA7C2FB5D9B9CC0BC.PDF",
+    "year": 2026
+  },
+  "64182": {
+    "document_id": "64182",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64182_Auction%20of%2091-Day%2C%20182-Day%20and%20364-Day%20Treasury%20Bills.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64182_Auction of 91-Day, 182-Day and 364-Day Treasury Bills.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR170399E68D0C4AD3402E978A5797C12966E2.PDF",
+    "year": 2026
+  },
+  "64183": {
+    "document_id": "64183",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64183_Reserve%20Bank%20of%20India%20imposes%20monetary%20penalty%20on%20SRG%20Housing%20Finance%20Limited.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64183_Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1705060ECB7EC45445D5BA64CF2E65BD31D8.PDF",
+    "year": 2026
+  },
+  "64184": {
+    "document_id": "64184",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64184_Reserve%20Bank%20of%20India%20imposes%20monetary%20penalty%20on%20Globe%20Fincap%20Limited.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64184_Reserve Bank of India imposes monetary penalty on Globe Fincap Limited.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR170418C374C83DDE48909D145EAB62FAE297.PDF",
+    "year": 2026
+  },
+  "64185": {
+    "document_id": "64185",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64185_27%20NBFCs%20surrender%20their%20Certificate%20of%20Registration%20to%20the%20RBI.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64185_27 NBFCs surrender their Certificate of Registration to the RBI.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR17086591211D58A141D5B44ED7C0D21CD30A.PDF",
+    "year": 2026
+  },
+  "64186": {
+    "document_id": "64186",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64186_RBI%20cancels%20Certificate%20of%20Registration%20of%2036%20NBFCs.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64186_RBI cancels Certificate of Registration of 36 NBFCs.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1707E2977D3E6FF045E8B2B70E681F9A9B22.PDF",
+    "year": 2026
+  },
+  "64187": {
+    "document_id": "64187",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Draft-Notifications-Guidelines/2026/2026-12-11_Draft-Notification_64187_RBI%20issues%20Draft%20Amendment%20Directions%20on%20%E2%80%98Internal%20Grievance%20Redress%20Mechanism%E2%80%99.pdf",
+    "md_path": "data/Draft-Notifications-Guidelines/2026/2026-12-11_Draft-Notification_64187_RBI issues Draft Amendment Directions on \u2018Internal Grievance Redress Mechanism\u2019.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR17098241791DF9394D21920FE2C385B7431D.PDF",
+    "year": 2026
+  },
+  "64188": {
+    "document_id": "64188",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64188_Auction%20of%20State%20Government%20Securities.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64188_Auction of State Government Securities.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1710F8190CADB29C45A4A831528CC1BA20F5.PDF",
+    "year": 2026
+  },
+  "64189": {
+    "document_id": "64189",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-11_Press-Release_64189_RBI%20to%20conduct%2014-day%20Variable%20Rate%20Repo%20%28VRR%29%20auction%20under%20LAF%20on%20December%2014%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-11_Press-Release_64189_RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 14, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR17110B65EFD6A2244C0586C64AE45B9B7EFF.PDF",
+    "year": 2026
+  },
   "6419": {
     "document_id": "RBI/2010-2011/532 A.P. (DIR Series) Circular No. 62",
     "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Circulars/2011/2011-05-19_Circular_RBI-2010-2011-532%20A.P.%20%28DIR%20Series%29%20Circular%20No.%2062_Know%20Your%20Customer%20%28KYC%29%20norms-Anti-Money%20Laundering%20%28AML%29%20standards-Combating%20the%20Financing%20of%20Terrorism%20%28CFT%29-Obligation%20o.pdf",
     "md_path": "data/Circulars/2011/2011-05-19_Circular_RBI-2010-2011-532 A.P. (DIR Series) Circular No. 62_Know Your Customer (KYC) norms-Anti-Money Laundering (AML) standards-Combating the Financing of Terrorism (CFT)-Obligation o.md",
     "pdf_url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/R62C190511F.PDF",
     "year": 2011
+  },
+  "64190": {
+    "document_id": "64190",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-14_Press-Release_64190_Money%20Market%20Operations%20as%20on%20December%2011%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-14_Press-Release_64190_Money Market Operations as on December 11, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1712MMO0BAA7524C68A44B8B53A840687BE7D61.PDF",
+    "year": 2026
+  },
+  "64191": {
+    "document_id": "64191",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-14_Press-Release_64191_Result%20of%20the%2014-day%20Variable%20Rate%20Repo%20%28VRR%29%20auction%20held%20on%20December%2014%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-14_Press-Release_64191_Result of the 14-day Variable Rate Repo (VRR) auction held on December 14, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR17132BCB139434C54C51BBA713DFAD8632F9.PDF",
+    "year": 2026
+  },
+  "64192": {
+    "document_id": "64192",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-14_Press-Release_64192_Money%20Market%20Operations%20as%20on%20December%2012%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-14_Press-Release_64192_Money Market Operations as on December 12, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PRMMO1714D512B45E944E498A9C0F41E709BA2E1A.PDF",
+    "year": 2026
+  },
+  "64193": {
+    "document_id": "64193",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-14_Press-Release_64193_Money%20Market%20Operations%20as%20on%20December%2013%2C%202026.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-14_Press-Release_64193_Money Market Operations as on December 13, 2026.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1715MMOEF4094B63A484145B1FC488312F51FC0.PDF",
+    "year": 2026
+  },
+  "64194": {
+    "document_id": "64194",
+    "hf_url": "https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026/resolve/main/Press-Releases/2026/2026-12-14_Press-Release_64194_Auction%20of%20Government%20of%20India%20Dated%20Securities.pdf",
+    "md_path": "data/Press-Releases/2026/2026-12-14_Press-Release_64194_Auction of Government of India Dated Securities.md",
+    "pdf_url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1716ABCA861260554183990F5B683E09B730.PDF",
+    "year": 2026
   },
   "642": {
     "document_id": "642",

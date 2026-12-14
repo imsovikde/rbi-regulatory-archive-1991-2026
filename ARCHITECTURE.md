@@ -267,17 +267,17 @@ four bugs before launch. Each is fixed in the code in this bundle:
 <!-- DYNAMIC_STATS_START -->
 ### Live Dynamic Archive Statistics
 
-- **Total Regulatory Documents:** 88,478
-- **Converted Regulatory Documents:** 88,478
+- **Total Regulatory Documents:** 88,498
+- **Converted Regulatory Documents:** 88,498
 - **Temporal Range:** 1992 through 2026
 - **Conversion Progress:** 100.0000% complete
 
 | Category | Document Count | Format |
 | --- | ---: | --- |
-| Press-Releases | 64,266 | GitHub-Flavored Markdown |
+| Press-Releases | 64,285 | GitHub-Flavored Markdown |
 | Circulars | 11,690 | GitHub-Flavored Markdown |
 | Notifications | 10,555 | GitHub-Flavored Markdown |
 | Master-Circulars | 1,013 | GitHub-Flavored Markdown |
-| Draft-Notifications-Guidelines | 552 | GitHub-Flavored Markdown |
+| Draft-Notifications-Guidelines | 553 | GitHub-Flavored Markdown |
 | Master-Directions | 402 | GitHub-Flavored Markdown |
 <!-- DYNAMIC_STATS_END -->
